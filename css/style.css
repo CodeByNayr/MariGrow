@@ -491,27 +491,61 @@ button:active {
 /* === ACTION BAR (Calculate / Reset / Export) === */
 .action-bar {
     margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Buttons sit in one row when they fit and wrap when they don't. */
+.action-bar button {
+    margin-top: 0;
+    padding: 12px;
+    white-space: nowrap;
+}
+
+.action-bar #calculateBtn {
+    flex: 2 1 160px;
+    width: auto;
 }
 
 .action-bar-secondary {
     display: flex;
+    flex: 3 1 250px;
     gap: 10px;
 }
 
-.btn-half {
-    flex: 1;
+/* Export PDF: secondary, outlined */
+.action-bar #exportBtn {
+    flex: 3;
+    background: transparent;
+    color: var(--primary-dark);
+    border: 1.5px solid var(--primary);
+}
+
+/* Reset: neutral, lowest emphasis */
+.action-bar #resetBtn {
+    flex: 2;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+
+.action-bar #exportBtn:hover,
+.action-bar #resetBtn:hover {
+    background: var(--secondary-bg);
 }
 
 .tier-box {
     margin-top: 20px;
     padding: 16px 14px;
-    background: #FF6A00;
-    border-radius: 12px;
-    color: #ffffff;
+    background: var(--secondary-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
 }
 
 .tier-box h3 {
-    color: #ffffff;
+    color: var(--primary-dark);
     margin-bottom: 8px;
     font-size: 15px;
 }
