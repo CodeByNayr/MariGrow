@@ -1,5 +1,11 @@
 # MariGrow Version History
 
+## v1_06
+- **Added:** js/inputs.js. Inputs grouped into Account Information, Deposit Configuration, Interest Configuration and Savings Target, with Required/Optional tags
+- **Added:** tier distribution bar (Tier 1 / Tier 2 amounts, share and rate)
+- **Added:** calculation status, changed-field highlighting, last-calculated time, auto-calculate switch (on by default)
+- **Modified:** index.html, css/style.css, js/script.js, js/settings.js, js/export.js, app version number to 1.0.6
+
 ## v1_05
 - **Added:** "Your results" heading, tinted input panel card, sticky input panel with pinned action buttons, wide-screen layout (chart and details side by side from 1700px)
 - **Deleted:** None

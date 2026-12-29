@@ -10,7 +10,7 @@
     const COMPOUND = [['daily', 'Daily'], ['monthly', 'Monthly'], ['annually', 'Annually']];
     const THEMES = [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']];
     const LANGS = ['en', 'fil'];
-    const DEFAULTS = { locale: 'en-PH', compound: 'monthly', goal: 0, theme: 'system', lang: 'en', autoSave: true, confirm: true };
+    const DEFAULTS = { locale: 'en-PH', compound: 'monthly', goal: 0, theme: 'system', lang: 'en', autoSave: true, confirm: true, autoCalc: true };
 
     // True only when nothing has ever been saved on this device, so the
     // General defaults apply to a genuine first launch and never overwrite
@@ -33,6 +33,7 @@
                 if (LANGS.includes(raw.lang)) out.lang = raw.lang;
                 out.autoSave = raw.autoSave !== false;
                 out.confirm = raw.confirm !== false;
+                out.autoCalc = raw.autoCalc !== false;
                 const g = Number(raw.goal);
                 if (Number.isFinite(g)) out.goal = Math.min(Math.max(g, 0), LIMITS.savingsGoal.max);
             }
@@ -59,6 +60,7 @@
     applyLang();
     setDisplayLocale(S.locale);
     setAutoSave(S.autoSave);
+    InputStatus.setAuto(S.autoCalc);
 
     const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     if (media && media.addEventListener) {
@@ -160,7 +162,9 @@
         ['cpGoal', 'savingsGoal', true]
     ];
     let drawCpCompound;
-    const recalcSoon = debounce(calculate, 250);
+    const recalcSoon = debounce(() => {
+        if (InputStatus.isAuto()) calculate(); else InputStatus.refresh();
+    }, 250);
 
     function syncCalc() {
         CALC_FIELDS.forEach(([panelId, formId]) => {
@@ -172,7 +176,7 @@
 
     function initCalc() {
         drawCpCompound = buildSeg($('cpCompound'), COMPOUND, () => $('compoundType').value, v => {
-            $('compoundType').value = v; calculate();
+            $('compoundType').value = v; recalcSoon();
         });
 
         CALC_FIELDS.forEach(([panelId, formId, isCurrency]) => {
@@ -191,7 +195,9 @@
                 recalcSoon();
             });
             el.addEventListener('blur', () => {
-                calculate();            // validates and formats the main field
+                // Validate and format the main field; recalculate only if allowed.
+                if (InputStatus.isAuto()) calculate();
+                else { sanitizeField(formId); InputStatus.refresh(); }
                 el.value = target.value; // mirror the corrected value back
             });
         });
@@ -492,6 +498,8 @@
     function refreshAfterSettingsChange() {
         applyTheme(); applyLang(); setDisplayLocale(S.locale);
         setAutoSave(S.autoSave);
+        InputStatus.setAuto(S.autoCalc);
+        drawAutoCalc();
     }
 
     function initPresets() {
@@ -545,6 +553,15 @@
             syncGeneral();
             renderStorageStatus();
             showToast('↺ Settings reset to factory defaults');
+        });
+    }
+
+    // --- Auto-calculate switch (main screen, beside the calculation status) ---
+    let drawAutoCalc;
+    function initAutoCalc() {
+        drawAutoCalc = bindSwitch($('autoCalcSwitch'), () => S.autoCalc, v => {
+            S.autoCalc = v; saveSettings(); InputStatus.setAuto(v);
+            if (v && InputStatus.isStale()) calculate();
         });
     }
 
@@ -671,6 +688,7 @@
         initGeneral();
         initCalc();
         initConfirm();
+        initAutoCalc();
         initPresets();
         initPrivacy();
         initAbout();

@@ -79,38 +79,76 @@
         <div class="card">
             <div class="panel-inputs">
             <h2 class="panel-title">Your numbers</h2>
-            <label>Account Balance (₱)</label>
-            <input type="text" id="balance" value="0" inputmode="decimal" maxlength="16" autocomplete="off">
+            <section class="in-group" aria-labelledby="grpAccount">
+                <h3 class="in-group-title" id="grpAccount"><span class="in-step" aria-hidden="true">1</span>Account Information</h3>
+                <p class="in-group-desc">What you have saved today. Enter 0 if you are just starting.</p>
+                <label for="balance">Account Balance (₱) <span class="tag tag-req">Required</span></label>
+                <input type="text" id="balance" class="input-lead" value="0" inputmode="decimal" maxlength="16" autocomplete="off">
+            </section>
 
-            <label>Monthly Deposit (₱)</label>
-            <input type="text" id="monthlyDeposit" value="0" inputmode="decimal" maxlength="13" autocomplete="off">
+            <section class="in-group" aria-labelledby="grpDeposit">
+                <h3 class="in-group-title" id="grpDeposit"><span class="in-step" aria-hidden="true">2</span>Deposit Configuration</h3>
+                <p class="in-group-desc">What you plan to add every month.</p>
+                <label for="monthlyDeposit">Monthly Deposit (₱) <span class="tag tag-opt">Optional</span></label>
+                <input type="text" id="monthlyDeposit" value="0" inputmode="decimal" maxlength="13" autocomplete="off">
+            </section>
 
-            <label>Compounding Period</label>
-            <select id="compoundType">
-                <option value="daily">Daily</option>
-                <option value="monthly" selected>Monthly</option>
-                <option value="annually">Annually</option>
-            </select>
+            <section class="in-group" aria-labelledby="grpInterest">
+                <h3 class="in-group-title" id="grpInterest"><span class="in-step" aria-hidden="true">3</span>Interest Configuration</h3>
+                <p class="in-group-desc">How interest is earned and taxed. These are pre-filled, so change them only if your rates differ.</p>
+                <label for="compoundType">Compounding Period <span class="tag tag-req">Required</span></label>
+                <select id="compoundType">
+                    <option value="daily">Daily</option>
+                    <option value="monthly" selected>Monthly</option>
+                    <option value="annually">Annually</option>
+                </select>
 
-            <div class="tier-box">
-                <h3>Interest Tiers</h3>
-                <label>Tier 1 Max Balance (₱)</label>
+                <label for="tier1max">Tier 1 Max Balance (₱) <span class="tag tag-req">Required</span></label>
                 <input type="text" id="tier1max" value="1,000,000" inputmode="decimal" maxlength="16" autocomplete="off">
 
-                <label>Tier 1 Rate (%)</label>
-                <input type="number" id="rate1" value="3.25" step="0.01" min="0" max="100">
+                <div class="field-pair">
+                    <div>
+                        <label for="rate1">Tier 1 Rate (%) <span class="tag tag-req">Required</span></label>
+                        <input type="number" id="rate1" value="3.25" step="0.01" min="0" max="100">
+                    </div>
+                    <div>
+                        <label for="rate2">Tier 2 Rate (%) <span class="tag tag-req">Required</span></label>
+                        <input type="number" id="rate2" value="3.75" step="0.01" min="0" max="100">
+                    </div>
+                </div>
 
-                <label>Tier 2 Rate (%)</label>
-                <input type="number" id="rate2" value="3.75" step="0.01" min="0" max="100">
-            </div>
+                <div class="tier-split" id="tierSplit">
+                    <h4>How your balance is split</h4>
+                    <div class="tier-bar" id="tierBar" aria-hidden="true"><span class="tier-fill-1" id="tierFill1"></span><span class="tier-fill-2" id="tierFill2"></span></div>
+                    <dl class="tier-legend">
+                        <div><dt><span class="tier-key tier-key-1"></span>Tier 1 <b id="tierRate1"></b></dt><dd><span id="tierAmount1"></span><small id="tierPct1"></small></dd></div>
+                        <div><dt><span class="tier-key tier-key-2"></span>Tier 2 <b id="tierRate2"></b></dt><dd><span id="tierAmount2"></span><small id="tierPct2"></small></dd></div>
+                    </dl>
+                    <p class="tier-note" id="tierNote"></p>
+                </div>
 
-            <label>Withholding Tax (%)</label>
-            <input type="number" id="taxRate" value="20" step="0.5" min="0" max="100">
+                <label for="taxRate">Withholding Tax (%) <span class="tag tag-req">Required</span></label>
+                <input type="number" id="taxRate" value="20" step="0.5" min="0" max="100">
+            </section>
 
-            <label>Savings Goal (₱)</label>
-            <input type="text" id="savingsGoal" value="0" inputmode="decimal" maxlength="16" autocomplete="off">
+            <section class="in-group" aria-labelledby="grpTarget">
+                <h3 class="in-group-title" id="grpTarget"><span class="in-step" aria-hidden="true">4</span>Savings Target</h3>
+                <p class="in-group-desc">An amount to aim for. Leave at 0 to skip the goal estimate.</p>
+                <label for="savingsGoal">Savings Goal (₱) <span class="tag tag-opt">Optional</span></label>
+                <input type="text" id="savingsGoal" value="0" inputmode="decimal" maxlength="16" autocomplete="off">
+            </section>
 
             <div class="action-bar">
+                <div class="calc-status" id="calcStatus" data-state="current">
+                    <div class="calc-status-text" role="status">
+                        <strong id="calcStatusTitle">Not calculated yet</strong>
+                        <span id="calcStatusDetail"></span>
+                    </div>
+                    <div class="calc-auto">
+                        <span id="autoCalcLabel">Auto-calculate</span>
+                        <button type="button" class="switch" id="autoCalcSwitch" role="switch" aria-checked="true" aria-labelledby="autoCalcLabel"></button>
+                    </div>
+                </div>
                 <button id="calculateBtn"><img src="assets/icons/Calculate_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Calculate</button>
                 <div class="action-bar-secondary">
                     <button id="exportBtn" class="btn-secondary btn-half"><img src="assets/icons/Export_PDF_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Export PDF</button>
@@ -123,6 +161,10 @@
             <div class="panel-outputs">
             <h2 class="panel-title results-title">Your results</h2>
             <div class="input-warning" id="inputWarning" role="alert"></div>
+            <div class="stale-banner" id="staleBanner" hidden>
+                <span>These results don&rsquo;t include your latest changes.</span>
+                <button type="button" id="staleRecalcBtn">Recalculate</button>
+            </div>
 
             <div class="summary-box" id="inputSummary"></div>
 
@@ -411,6 +453,7 @@
     <div class="toast" id="maxToast" role="status" aria-live="polite"></div>
 
     <script src="js/script.js"></script>
+    <script src="js/inputs.js"></script>
     <script src="js/settings.js"></script>
     <script src="js/chart.js"></script>
     <script src="js/export.js"></script>

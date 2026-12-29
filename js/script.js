@@ -50,7 +50,7 @@ const SETTINGS_KEY = 'marigrow_settings_v1';
 // Shown in Settings > About & Help. Edit these when you ship a new version.
 const APP_INFO = {
     name: 'MariGrow',
-    version: '1.0.5',
+    version: '1.0.6',
     developer: 'Independent developer',
     contact: ''   // optional: add a public email or link and it appears in About
 };
@@ -405,7 +405,7 @@ function showToast(message) {
 // Reads a field's current value, validates it against LIMITS, clamps it
 // into range, writes the corrected value back into the input, and reports
 // whether the original input was invalid or out of range.
-function sanitizeField(id) {
+function sanitizeField(id, writeBack = true) {
     const el = document.getElementById(id);
     const limits = LIMITS[id];
     if (!el || !limits) return { value: 0, wasAdjusted: false, reason: null };
@@ -421,7 +421,7 @@ function sanitizeField(id) {
     else if (numeric < limits.min) reason = 'min';
     const wasAdjusted = reason !== null;
 
-    el.value = limits.isCurrency ? formatNumber(clamped) : String(clamped);
+    if (writeBack) el.value = limits.isCurrency ? formatNumber(clamped) : String(clamped);
     return { value: clamped, wasAdjusted, reason };
 }
 
@@ -567,11 +567,11 @@ function calculatePeriodResult(principal, monthlyDeposit, years, compoundType, t
 // into the inputs, same as before) and reads the compounding period.
 // Shared by calculate() and Save-as-Default so both read the form the
 // same way.
-function collectSanitizedValues() {
+function collectSanitizedValues(writeBack = true) {
     const adjustedFields = [];
     const values = {};
     Object.keys(LIMITS).forEach(id => {
-        const result = sanitizeField(id);
+        const result = sanitizeField(id, writeBack);
         values[id] = result.value;
         if (result.wasAdjusted) adjustedFields.push(FIELD_LABELS[id]);
         if (id === 'balance' && result.reason === 'max') {
@@ -587,8 +587,11 @@ function collectSanitizedValues() {
     return { values, compoundType, adjustedFields };
 }
 
-function calculate() {
-    const { values, compoundType, adjustedFields } = collectSanitizedValues();
+// { live: true } is used by auto-calculate: it reads the fields without
+// reformatting them, so the number being typed is left alone.
+function calculate(options) {
+    const live = !!options && options.live === true;
+    const { values, compoundType, adjustedFields } = collectSanitizedValues(!live);
 
     const balance = values.balance;
     const monthlyDeposit = values.monthlyDeposit;
@@ -809,6 +812,9 @@ function calculate() {
             warningEl.style.display = 'none';
         }
     }
+
+    // js/inputs.js uses this to know which inputs the results reflect.
+    document.dispatchEvent(new CustomEvent('marigrow:calculated', { detail: { values, compoundType } }));
 }
 
 // === TIME TO GOAL CALCULATOR ===
