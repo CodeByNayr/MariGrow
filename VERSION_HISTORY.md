@@ -1,5 +1,10 @@
 # MariGrow Version History
 
+## v1_05
+- **Added:** "Your results" heading, tinted input panel card, sticky input panel with pinned action buttons, wide-screen layout (chart and details side by side from 1700px)
+- **Deleted:** None
+- **Modified:** index.html, css/style.css (stronger headings, emphasised results, 2000px max width, three-column summary cards), app version number to 1.0.5
+
 ## v1_04
 - **Added:** Horizontal action button layout when space allows
 - **Deleted:** None
