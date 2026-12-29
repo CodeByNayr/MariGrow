@@ -50,7 +50,7 @@ const SETTINGS_KEY = 'marigrow_settings_v1';
 // Shown in Settings > About & Help. Edit these when you ship a new version.
 const APP_INFO = {
     name: 'MariGrow',
-    version: '1.0.2',
+    version: '1.0.3',
     developer: 'Independent developer',
     contact: ''   // optional: add a public email or link and it appears in About
 };
@@ -749,6 +749,29 @@ function calculate() {
     }
 
     resultsEl.appendChild(resultsFragment);
+
+    // === SUMMARY CARDS (desktop dashboard) ===
+    const project = years => calculatePeriodResult(balance, monthlyDeposit, years, compoundType, tier1Max, rate1, rate2, taxRate);
+    const oneYear = project(1);
+    const fiveYears = project(5);
+    const money = v => Number.isFinite(v) ? `₱${formatDisplay(v)}` : 'Not available';
+    let goalText = 'No goal set';
+    if (savingsGoal > 0) {
+        if (goalMonthsForChart === null) goalText = 'Not reachable';
+        else if (goalMonthsForChart === 0) goalText = 'Reached';
+        else {
+            const y = Math.floor(goalMonthsForChart / 12);
+            const m = goalMonthsForChart % 12;
+            goalText = y > 0 ? `${y} yr ${m} mo` : `${m} mo`;
+        }
+    }
+    [['kpiBalance1', money(oneYear.total)],
+     ['kpiInterest1', money(oneYear.totalInterest)],
+     ['kpiBalance5', money(fiveYears.total)],
+     ['kpiGoal', goalText]].forEach(([id, text]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    });
 
     // === GROWTH CHART ===
     // A real month-by-month projection (not just the snapshot periods above)

@@ -78,6 +78,7 @@
 
         <div class="card">
             <div class="panel-inputs">
+            <h2 class="panel-title">Your numbers</h2>
             <label>Account Balance (₱)</label>
             <input type="text" id="balance" value="0" inputmode="decimal" maxlength="16" autocomplete="off">
 
@@ -124,11 +125,21 @@
 
             <div class="summary-box" id="inputSummary"></div>
 
-            <div class="result" id="results"></div>
+            <div class="kpi-grid" aria-label="Financial summary">
+                <div class="kpi kpi-primary"><span class="kpi-label">Balance in 1 year</span><strong class="kpi-value" id="kpiBalance1"></strong></div>
+                <div class="kpi"><span class="kpi-label">Interest in 1 year</span><strong class="kpi-value" id="kpiInterest1"></strong></div>
+                <div class="kpi"><span class="kpi-label">Balance in 5 years</span><strong class="kpi-value" id="kpiBalance5"></strong></div>
+                <div class="kpi"><span class="kpi-label">Time to savings goal</span><strong class="kpi-value" id="kpiGoal"></strong></div>
+            </div>
+
+            <div class="details-section">
+                <h3 class="section-title">Calculation details</h3>
+                <div class="result" id="results"></div>
+            </div>
 
             <div class="chart-container">
                 <h3>Growth Chart</h3>
-                <canvas id="growthChart"></canvas>
+                <div class="chart-canvas"><canvas id="growthChart"></canvas></div>
                 <p class="chart-unavailable" id="chartUnavailable">Growth Chart is not available offline.</p>
             </div>
         </div>

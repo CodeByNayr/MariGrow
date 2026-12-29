@@ -1,5 +1,10 @@
 # MariGrow Version History
 
+## v1_03
+- **Added:** Summary cards, Your numbers and "Calculation details" headings, header divider (desktop)
+- **Deleted:** None
+- **Modified:** index.html, css/style.css, js/script.js, js/chart.js; flexible input panel, 1440px max width, 28px gaps; app version number to 1.0.3
+
 ## v1_02
 - **Added:** Two-column desktop dashboard layout (screens 1000px and wider)
 - **Deleted:** None

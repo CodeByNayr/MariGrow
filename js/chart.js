@@ -1,4 +1,9 @@
 let growthChartInstance = null;
+const desktopLayout = window.matchMedia('(min-width: 1000px)');
+// Redraw when the window crosses the desktop breakpoint.
+desktopLayout.addEventListener('change', () => {
+    if (window.lastData) drawChart(window.lastLabels, window.lastData);
+});
 window.lastLabels = [];
 window.lastData = null;
 
@@ -89,6 +94,8 @@ function drawChart(labels, data) {
         },
         options: {
             responsive: true,
+            // Desktop uses a fixed-height chart box; mobile keeps the default ratio.
+            maintainAspectRatio: !desktopLayout.matches,
             interaction: { mode: 'index', intersect: false },
             plugins: {
                 legend: {

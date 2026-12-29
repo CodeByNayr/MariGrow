@@ -1248,6 +1248,7 @@ select:disabled {
 
 /* Print / Save as PDF: just the calculator and results */
 @media print {
+    .chart-canvas { position: relative; height: 300px; }
     body { padding: 0; background: #fff; }
     .menu, .action-bar, .settings-overlay, .confirm-overlay, .toast, .input-warning { display: none !important; }
     .card { box-shadow: none; }
@@ -1351,59 +1352,104 @@ select:disabled {
 
 
 /* === DESKTOP DASHBOARD (1000px and wider) === */
+/* Dashboard-only elements stay hidden on phones and tablets. */
+.panel-title,
+.section-title,
+.kpi-grid { display: none; }
+
 @media screen and (min-width: 1000px) {
-    body { padding: 24px 32px 40px; }
-    .container { max-width: 1320px; }
+    body { padding: 0 32px 40px; }
+    .container { max-width: 1440px; }
+
+    .app-header {
+        padding: 16px 2px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+    }
 
     .card {
         display: grid;
-        grid-template-columns: 360px minmax(0, 1fr);
-        gap: 24px;
+        grid-template-columns: clamp(320px, 28vw, 420px) minmax(0, 1fr);
+        gap: 28px;
         align-items: start;
         padding: 0;
         background: none;
         box-shadow: none;
     }
 
-    .panel-inputs,
-    .panel-outputs {
+    .panel-inputs {
         min-width: 0;
         padding: 24px;
-        background: var(--card-bg);
-        border-radius: 20px;
-        box-shadow: 0 8px 30px var(--shadow);
+        border: 1px solid var(--border);
+        border-radius: 16px;
     }
 
-    /* Results first, then the chart, then the recap of inputs */
-    .panel-outputs { display: flex; flex-direction: column; gap: 20px; }
+    .panel-title,
+    .section-title { display: block; font-size: 16px; font-weight: 600; }
+    .section-title { margin-bottom: 12px; }
+    .panel-title + label { margin-top: 16px; }
+
+    /* Summary cards, chart, calculation details, input summary */
+    .panel-outputs { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
     .panel-outputs > * { margin-top: 0; }
     .panel-outputs .input-warning { order: 0; }
-    .panel-outputs .result { order: 1; }
+    .panel-outputs .kpi-grid { order: 1; }
     .panel-outputs .chart-container { order: 2; }
-    .panel-outputs .summary-box { order: 3; }
+    .panel-outputs .details-section { order: 3; }
+    .panel-outputs .summary-box { order: 4; }
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+    }
+    .kpi {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+    }
+    .kpi-primary { background: var(--secondary-bg); border-color: var(--primary); }
+    .kpi-label { font-size: 13px; color: var(--text-muted); }
+    .kpi-value { font-size: 24px; font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+    .chart-container,
+    .details-section {
+        padding: 20px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+    }
+    .chart-canvas { position: relative; height: 360px; }
 
     .result {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        column-gap: 32px;
+        margin-top: 0;
     }
-    .result > * { grid-column: 1 / -1; margin: 0; }
     .result > .row {
-        grid-column: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: 8px;
-        padding: 16px;
-        border: 1px solid var(--border);
-        border-radius: 14px;
+        margin: 0;
+        padding: 12px 0;
+        gap: 16px;
+        background: none;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        font-size: 13px;
     }
-    .result > .row .money { font-size: 22px; text-align: left; overflow-wrap: anywhere; }
+    .result > .row:hover { transform: none; }
+    .result > .row .money { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .result > .goal-box { grid-column: 1 / -1; }
 
     .summary-box:not(:empty) {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 32px;
+        padding: 20px;
+        border-radius: 16px;
     }
     .summary-box h3 { grid-column: 1 / -1; }
 }
