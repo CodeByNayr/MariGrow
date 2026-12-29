@@ -1348,3 +1348,62 @@ select:disabled {
 .menu-items .menu-ico { width: 44px; height: 44px; border-radius: 12px; }
 .menu-items .menu-title { font-size: 16px; }
 .menu-items .menu-desc { font-size: 13px; }
+
+
+/* === DESKTOP DASHBOARD (1000px and wider) === */
+@media screen and (min-width: 1000px) {
+    body { padding: 24px 32px 40px; }
+    .container { max-width: 1320px; }
+
+    .card {
+        display: grid;
+        grid-template-columns: 360px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .panel-inputs,
+    .panel-outputs {
+        min-width: 0;
+        padding: 24px;
+        background: var(--card-bg);
+        border-radius: 20px;
+        box-shadow: 0 8px 30px var(--shadow);
+    }
+
+    /* Results first, then the chart, then the recap of inputs */
+    .panel-outputs { display: flex; flex-direction: column; gap: 20px; }
+    .panel-outputs > * { margin-top: 0; }
+    .panel-outputs .input-warning { order: 0; }
+    .panel-outputs .result { order: 1; }
+    .panel-outputs .chart-container { order: 2; }
+    .panel-outputs .summary-box { order: 3; }
+
+    .result {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 12px;
+    }
+    .result > * { grid-column: 1 / -1; margin: 0; }
+    .result > .row {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+    }
+    .result > .row .money { font-size: 22px; text-align: left; overflow-wrap: anywhere; }
+
+    .summary-box:not(:empty) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 32px;
+    }
+    .summary-box h3 { grid-column: 1 / -1; }
+}
