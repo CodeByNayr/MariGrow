@@ -1,9 +1,18 @@
 # MariGrow Version History
 
+## v1_12
+- **Added:** Privacy and Security
+
 ## v1_11
 - **Added:** JSON backup, settings-only export, validated restore with confirmation and format version check
 - **Added:** shared-device action, optional privacy lock (screen lock, not encryption), banking credential warning
 - **Added:** docs/CLOUD_SYNC.md (design note only)
+
+## v1_10
+- **Added:** js/a11y.js and css/a11y.css: collapsible input groups, plain-language explanations, clearer input error messages, floating Calculate button on small screens, settings section tabs, chart description for screen readers
+- **Added:** keyboard focus outlines, larger touch targets and reduced-motion support
+- **Added:** Filipino labels for menus and headings (js/i18n.js)
+- **Modified:** index.html, app version number to 1.1.0
 
 ## v1_09
 - **Added:** Simple / Detailed dashboard mode (Simple by default, remembered); expandable interest and tax, savings performance, calculation details and input summary
