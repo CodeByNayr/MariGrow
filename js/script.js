@@ -63,7 +63,7 @@ const APP_INFO = {
 // === SAFE LOCAL STORAGE ===
 // Every read/write of Local Storage goes through these helpers so failures
 // (private browsing, blocked site data, a full quota) are noticed, shown in
-// Settings > Presets & Default > Storage status, and never crash the app.
+// Settings > Data Management > Storage status, and never crash the app.
 let storageError = null;        // { kind: 'full' | 'blocked', message } | null
 let storageErrorToasted = false;
 
@@ -124,7 +124,7 @@ function checkStorageAvailable() {
     }
 }
 
-// "Save current calculator inputs automatically" (Settings > Presets & Default).
+// "Save current calculator inputs automatically" (Settings > Personalization).
 // Read once at startup so it is known before the first calculate(); the
 // Settings panel keeps it in sync through setAutoSave().
 let autoSaveOn = (function () {

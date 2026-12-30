@@ -53,15 +53,19 @@
                     <div class="menu-items" role="menu" aria-label="Settings sections">
                     <button type="button" class="menu-item" role="menuitem" data-section="general">
                         <span class="menu-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line><circle cx="9" cy="7" r="2" fill="currentColor"></circle><circle cx="15" cy="12" r="2" fill="currentColor"></circle><circle cx="8" cy="17" r="2" fill="currentColor"></circle></svg></span>
-                        <span class="menu-text"><span class="menu-title">General</span><span class="menu-desc">Currency, theme, language</span></span>
+                        <span class="menu-text"><span class="menu-title">General Settings</span><span class="menu-desc">Currency, format, theme, language</span></span>
                     </button>
                     <button type="button" class="menu-item" role="menuitem" data-section="calc">
                         <span class="menu-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="12" x2="8.01" y2="12"></line><line x1="12" y1="12" x2="12.01" y2="12"></line><line x1="16" y1="12" x2="16.01" y2="12"></line><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="12" y1="16" x2="12.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg></span>
-                        <span class="menu-text"><span class="menu-title">Calculator Preference</span><span class="menu-desc">Rates, tax, deposits, goals</span></span>
+                        <span class="menu-text"><span class="menu-title">Calculator Settings</span><span class="menu-desc">Rates, tax, deposits, goals</span></span>
                     </button>
-                    <button type="button" class="menu-item" role="menuitem" data-section="presets">
+                    <button type="button" class="menu-item" role="menuitem" data-section="personal">
                         <span class="menu-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path></svg></span>
-                        <span class="menu-text"><span class="menu-title">Presets &amp; Default</span><span class="menu-desc">My Default, auto-save, export</span></span>
+                        <span class="menu-text"><span class="menu-title">Personalization</span><span class="menu-desc">My Default, presets, auto-save</span></span>
+                    </button>
+                    <button type="button" class="menu-item" role="menuitem" data-section="data">
+                        <span class="menu-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path></svg></span>
+                        <span class="menu-text"><span class="menu-title">Data Management</span><span class="menu-desc">Export, clear, restore, storage</span></span>
                     </button>
                     <button type="button" class="menu-item" role="menuitem" data-section="privacy">
                         <span class="menu-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
@@ -294,7 +298,7 @@
                     <select id="prefCurrency" disabled>
                         <option>Philippine Peso (₱)</option>
                     </select>
-                    <p class="set-hint">MariGrow calculates in pesos only.</p>
+                    <p class="set-hint">Philippine Peso is the default. Other currencies may come in a future version; no conversion is done.</p>
 
                     <label for="prefFormat">Number and decimal format</label>
                     <select id="prefFormat">
@@ -304,22 +308,17 @@
                     </select>
                     <p class="set-hint" id="prefFormatExample"></p>
 
-                    <label id="prefCompoundLabel">Default compounding period</label>
-                    <div class="seg" id="prefCompound" role="group" aria-labelledby="prefCompoundLabel"></div>
-
-                    <label for="prefGoal">Default savings goal (₱)</label>
-                    <input type="text" id="prefGoal" inputmode="decimal" maxlength="16" autocomplete="off">
-                    <p class="set-hint">Both defaults apply the first time you open MariGrow. To change today&rsquo;s numbers, use Calculator Preference.</p>
-
                     <label id="prefThemeLabel">Theme</label>
                     <div class="seg" id="prefTheme" role="group" aria-labelledby="prefThemeLabel"></div>
 
-                    <label for="prefLang">Language</label>
+                    <label for="prefAccent">Accent color</label>
+<select id="prefAccent"><option value="orange">Orange (default)</option><option value="blue">Blue</option><option value="green">Green</option><option value="purple">Purple</option></select>
+<label for="prefLang">Language</label>
                     <select id="prefLang">
                         <option value="en">English</option>
                         <option value="fil">Filipino</option>
                     </select>
-                    <p class="set-hint">Your choice is saved. The interface is English only for now.</p>
+                    <p class="set-hint">Your choice is saved. Filipino currently covers menus and headings only.</p>
                 </section>
 
                 <section class="set-section" id="secCalc" data-section="calc" data-title="Calculator Preference" hidden>
@@ -347,10 +346,18 @@
                     <input type="text" id="cpGoal" inputmode="decimal" maxlength="16" autocomplete="off">
                     <p class="set-hint">Changes here update the calculator right away.</p>
 
+<h3 class="set-heading">Starting values for first open</h3>
+                    <label id="prefCompoundLabel">Default compounding period</label>
+                    <div class="seg" id="prefCompound" role="group" aria-labelledby="prefCompoundLabel"></div>
+
+                    <label for="prefGoal">Default savings goal (₱)</label>
+                    <input type="text" id="prefGoal" inputmode="decimal" maxlength="16" autocomplete="off">
+                    <p class="set-hint">Both defaults apply the first time you open MariGrow. To change today&rsquo;s numbers, use Calculator Preference.</p>
+
                     <button type="button" class="reset-preset-btn" id="restoreCalcBtn"><img src="assets/icons/Reset_icon.png" alt="" class="btn-icon-img btn-icon-inline"> <span id="restoreCalcLabel">Restore original calculator values</span></button>
                 </section>
 
-                <section class="set-section" id="secPresets" data-section="presets" data-title="Presets &amp; Default" hidden>
+                <section class="set-section" id="secPersonal" data-section="personal" data-title="Personalization" hidden>
 
                     <div class="set-group set-group-flat">
                         <div class="toggle-row">
@@ -385,6 +392,8 @@
                         <button type="button" class="preset-btn" data-preset="longterm"><img src="assets/icons/Long-Term_Savings_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Long-Term Savings</button>
                     </div>
 
+</section>
+<section class="set-section" id="secData" data-section="data" data-title="Data Management" hidden>
                     <h3 class="set-heading">Export</h3>
                     <button type="button" class="action-row-btn" id="exportPdfSettingsBtn"><img src="assets/icons/Export_PDF_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Export calculations to PDF</button>
                     <p class="set-hint">Opens your browser&rsquo;s print dialog. Choose &ldquo;Save as PDF&rdquo; as the destination.</p>
@@ -478,7 +487,7 @@
                                 <li>Open <strong>Advanced: interest and tax</strong> to check the <strong>Interest Tiers</strong>: Tier 1 applies up to its maximum balance and Tier 2 to the part above it. Then set the <strong>Withholding Tax</strong>.</li>
                                 <li>Optionally add a <strong>Savings Goal</strong> to see how long it takes to reach it.</li>
                                 <li>Tap <strong>Calculate</strong>, then read the results, your savings goal progress, the savings performance breakdown and the Growth Chart.</li>
-                                <li>Use <strong>Presets &amp; Default</strong> in the settings menu to load an example scenario, save your own My Default, or export to PDF.</li>
+                                <li>Use <strong>Personalization</strong> in the settings menu to load an example scenario or save your own My Default, and <strong>Data Management</strong> to export to PDF.</li>
                             </ol>
                             <p>Interest is credited month by month, so a deposit starts earning from the month after it is made. Tax is taken from the interest earned.</p>
                         </div>
@@ -545,6 +554,7 @@
     <script src="js/inputs.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/settings.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/performance.js"></script>
     <script src="js/chart.js"></script>
     <script src="js/export.js"></script>

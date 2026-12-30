@@ -1738,3 +1738,8 @@ details.details-section[open] > .result { margin-top: 12px; }
     .mode-switch { margin-right: 4px; }
 }
 @media print { .kpi-primary, .kpi-track, .kpi-track span { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .kpi { box-shadow: none; } }
+
+/* Accent colors. Chart series colors (--series-*) stay the same in every theme and accent. */
+:root[data-accent="blue"] { --primary: #1D6FE0; --primary-dark: #1558B8; }
+:root[data-accent="green"] { --primary: #0B8457; --primary-dark: #086844; }
+:root[data-accent="purple"] { --primary: #7446C8; --primary-dark: #5C34A6; }

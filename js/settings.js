@@ -10,7 +10,7 @@
     const COMPOUND = [['daily', 'Daily'], ['monthly', 'Monthly'], ['annually', 'Annually']];
     const THEMES = [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']];
     const LANGS = ['en', 'fil'];
-    const DEFAULTS = { locale: 'en-PH', compound: 'monthly', goal: 0, theme: 'system', lang: 'en', autoSave: true, confirm: true, autoCalc: true, dashMode: 'simple' };
+    const DEFAULTS = { locale: 'en-PH', compound: 'monthly', goal: 0, theme: 'system', accent: 'orange', lang: 'en', autoSave: true, confirm: true, autoCalc: true, dashMode: 'simple' };
 
     // True only when nothing has ever been saved on this device, so the
     // General defaults apply to a genuine first launch and never overwrite
@@ -30,6 +30,7 @@
                 if (raw.locale in LOCALES) out.locale = raw.locale;
                 if (COMPOUND.some(c => c[0] === raw.compound)) out.compound = raw.compound;
                 if (THEMES.some(t => t[0] === raw.theme)) out.theme = raw.theme;
+                if (['orange','blue','green','purple'].includes(raw.accent)) out.accent = raw.accent;
                 if (LANGS.includes(raw.lang)) out.lang = raw.lang;
                 out.autoSave = raw.autoSave !== false;
                 out.confirm = raw.confirm !== false;
@@ -53,6 +54,7 @@
     // --- Theme, language and number format (applied before first paint of results) ---
     function applyTheme() {
         document.documentElement.setAttribute('data-theme', S.theme);
+        document.documentElement.setAttribute('data-accent', S.accent);
     }
     function applyLang() {
         document.documentElement.setAttribute('lang', S.lang);
@@ -116,6 +118,7 @@
     function syncGeneral() {
         prefFormat.value = S.locale;
         prefLang.value = S.lang;
+        $('prefAccent').value = S.accent;
         prefGoal.value = formatNumber(S.goal);
         updateFormatExample();
         drawPrefCompound();
@@ -123,6 +126,9 @@
     }
 
     function initGeneral() {
+        $('prefAccent').addEventListener('change', e => {
+            S.accent = e.target.value; saveSettings(); applyTheme(); calculate();
+        });
         drawPrefCompound = buildSeg($('prefCompound'), COMPOUND, () => S.compound, v => {
             S.compound = v; saveSettings();
         });
@@ -545,7 +551,7 @@
         $('resetSettingsBtn').addEventListener('click', async () => {
             const ok = await confirmDestructive({
                 title: 'Reset all settings?',
-                message: 'Theme, number format, language, default period and goal, auto-save and confirmations go back to factory defaults. Your calculator values and My Default are kept.',
+                message: 'Theme, accent color, number format, language, default period and goal, auto-save and confirmations go back to factory defaults. Your calculator values and My Default are kept.',
                 confirmLabel: 'Reset settings'
             });
             if (!ok) return;
@@ -635,8 +641,9 @@
         });
         $('settingsTitle').textContent = title;
         if (name === 'general') syncGeneral();
-        if (name === 'calc') syncCalc();
-        if (name === 'presets') { drawAutoSave(); autoSaveDescription(); closeEditor(); updateDefaultPresetUI(); renderStorageStatus(); }
+        if (name === 'calc') { syncGeneral(); syncCalc(); }
+        if (name === 'personal') { drawAutoSave(); autoSaveDescription(); closeEditor(); updateDefaultPresetUI(); }
+        if (name === 'data') renderStorageStatus();
         if (name === 'privacy') { drawConfirm(); renderStorageStatus(); }
         $('settingsOverlay').querySelector('.settings-panel').scrollTop = 0;
     }
@@ -707,7 +714,7 @@
         initPrivacy();
         initAbout();
         initMenu();
-        showSection('presets');
+        showSection('personal');
 
         // First launch only: start from the General defaults.
         if (firstRun) {
