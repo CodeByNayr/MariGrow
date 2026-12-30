@@ -1,7 +1,5 @@
 # MariGrow Version History
 
-## v1_10
-
 ## v1_09
 - **Added:** Simple / Detailed dashboard mode (Simple by default, remembered); expandable interest and tax, savings performance, calculation details and input summary
 - **Added:** sticky shortcuts (Overview, Savings Goal, Performance, Growth Chart), Back to top button, js/dashboard.js

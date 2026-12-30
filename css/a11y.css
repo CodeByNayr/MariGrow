@@ -1,0 +1,34 @@
+:root { --text-muted: #666; }
+:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #1D6FD1 !important; outline-offset: 2px; }
+#calculateBtn, .calc-float { background: #B34A00; color: #fff; }
+.fold-btn { float: right; width: auto; min-width: 44px; min-height: 44px; margin: -10px 0 0; padding: 0 8px; background: none; color: var(--text-muted); border: 0; font-size: 13px; box-shadow: none; }
+.in-group.folded > :not(.in-group-title) { display: none !important; }
+.term { margin: 4px 0 10px; font-size: 12.5px; color: var(--text-muted); }
+.term summary { min-height: 32px; padding: 6px 0; cursor: pointer; text-decoration: underline; }
+.field-error { margin: 4px 0 10px; font-size: 12.5px; color: #B3261E; }
+[data-theme="dark"] .field-error { color: #FFB4AB; }
+@media (prefers-color-scheme: dark) { [data-theme="system"] .field-error { color: #FFB4AB; } }
+input[aria-invalid="true"] { border-color: #B3261E; border-width: 2px; }
+.table-scroll { max-width: 100%; overscroll-behavior-x: contain; }
+.table-scroll td, .split-table td { white-space: nowrap; }
+.table-scroll tr > :first-child { position: sticky; left: 0; background: var(--card-bg); }
+.settings-panel { display: flex; flex-direction: column; }
+.settings-panel-body { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; }
+.set-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px; justify-content: center; }
+.set-tabs button { width: auto; min-height: 44px; margin: 0; padding: 6px 12px; font-size: 12.5px; background: var(--chip-bg); color: var(--text); border: 1px solid var(--border); }
+.set-tabs button[aria-current="true"] { border: 2px solid var(--primary); font-weight: 600; }
+.calc-float { display: none; }
+@media (max-width: 760px) {
+  input:not([type="checkbox"]):not([type="radio"]), select { min-height: 48px; font-size: 16px; }
+  .in-group { margin-bottom: 20px; }
+  .calc-float.show { display: block; position: fixed; z-index: 20; left: 16px; right: 16px; width: auto; bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 48px; }
+}
+@media (max-width: 420px) {
+  .split-table, .split-table tbody, .split-table tr, .split-table tr > *, .split-table caption { display: block; text-align: left; }
+  .split-table thead { position: absolute; clip-path: inset(50%); }
+  .split-table tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .split-table td:nth-last-child(2)::before { content: "Amount: "; }
+  .split-table td:last-child::before { content: "Share: "; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media print { .term, .fold-btn, .calc-float, .field-error { display: none !important; } }
