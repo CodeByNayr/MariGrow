@@ -50,7 +50,7 @@ const SETTINGS_KEY = 'marigrow_settings_v1';
 // Shown in Settings > About & Help. Edit these when you ship a new version.
 const APP_INFO = {
     name: 'MariGrow',
-    version: '1.0.6',
+    version: '1.0.7',
     developer: 'Independent developer',
     contact: ''   // optional: add a public email or link and it appears in About
 };
@@ -505,6 +505,7 @@ function simulateMonthByMonth(principal, monthlyDeposit, totalMonths, compoundTy
     let balance = principal;
     let totalContributions = principal;
     let totalInterestNet = 0;
+    let totalInterestGross = 0;
     const history = [{ month: 0, balance, contributions: totalContributions, interest: totalInterestNet }];
 
     for (let m = 1; m <= totalMonths; m++) {
@@ -526,6 +527,7 @@ function simulateMonthByMonth(principal, monthlyDeposit, totalMonths, compoundTy
         const netInterest = grossInterest * (1 - taxRate / 100);
         balance += netInterest;
         totalInterestNet += netInterest;
+        totalInterestGross += grossInterest;
 
         // Deposit lands after this month's interest — it starts earning next month.
         balance += monthlyDeposit;
@@ -534,7 +536,7 @@ function simulateMonthByMonth(principal, monthlyDeposit, totalMonths, compoundTy
         history.push({ month: m, balance, contributions: totalContributions, interest: totalInterestNet });
     }
 
-    return { total: balance, totalInterest: totalInterestNet, totalDeposits: totalContributions, history };
+    return { total: balance, totalInterest: totalInterestNet, grossInterest: totalInterestGross, totalDeposits: totalContributions, history };
 }
 
 // For spans shorter than a month (12 hours / 1 day / 30 days) there's no
@@ -549,7 +551,7 @@ function calculateShortPeriod(principal, years, tier1Max, rate1, rate2, taxRate)
     const grossInterest = principal * (Math.pow(1 + dailyRate, days) - 1);
     const netInterest = grossInterest * (1 - taxRate / 100);
 
-    return { total: principal + netInterest, totalInterest: netInterest, totalDeposits: principal };
+    return { total: principal + netInterest, totalInterest: netInterest, grossInterest, totalDeposits: principal };
 }
 
 // Dispatches to the short-period formula or the full month-by-month
@@ -705,50 +707,7 @@ function calculate(options) {
     if (savingsGoal > 0) {
         const goalResult = calculateTimeToGoal(balance, monthlyDeposit, savingsGoal, compoundType, tier1Max, rate1, rate2, taxRate);
 
-        const goalBox = document.createElement('div');
-        goalBox.className = 'goal-box';
-
-        const goalHeading = document.createElement('h3');
-        goalHeading.textContent = `Savings Goal: ₱${formatDisplay(savingsGoal)}`;
-        goalBox.appendChild(goalHeading);
-
-        if (!goalResult.reachable) {
-            const msg = document.createElement('div');
-            msg.textContent = goalResult.message;
-            goalBox.appendChild(msg);
-        } else {
-            goalMonthsForChart = goalResult.years * 12 + goalResult.months;
-
-            const timeLine = document.createElement('div');
-            timeLine.textContent = 'Time to reach goal: ';
-            const timeStrong = document.createElement('strong');
-            timeStrong.textContent = goalResult.years > 0
-                ? `${goalResult.years} yr ${goalResult.months} mo`
-                : `${goalResult.months} months`;
-            timeLine.appendChild(timeStrong);
-            goalBox.appendChild(timeLine);
-
-            const goalDetails = [
-                ['Years', String(goalResult.years)],
-                ['Months', String(goalResult.months)],
-                ['Estimated Final Balance', `₱${formatDisplay(goalResult.finalBalance)}`],
-                ['Total Contributions', `₱${formatDisplay(goalResult.totalContributions)}`],
-                ['Estimated Interest', `₱${formatDisplay(goalResult.totalInterest)}`]
-            ];
-            goalDetails.forEach(([label, value]) => {
-                const row = document.createElement('div');
-                row.className = 'goal-detail-row';
-                const l = document.createElement('span');
-                l.textContent = label;
-                const v = document.createElement('strong');
-                v.textContent = value;
-                row.appendChild(l);
-                row.appendChild(v);
-                goalBox.appendChild(row);
-            });
-        }
-
-        resultsFragment.appendChild(goalBox);
+        if (goalResult.reachable) goalMonthsForChart = goalResult.years * 12 + goalResult.months;
     }
 
     resultsEl.appendChild(resultsFragment);

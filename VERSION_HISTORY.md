@@ -1,5 +1,12 @@
 # MariGrow Version History
 
+## v1_07
+- **Added:** js/performance.js. Savings performance section (1, 5, 10 or 20 years): final balance, total deposited, gross interest, withholding tax, net interest, average monthly growth
+- **Added:** deposits / net interest / tax stacked bar and table with percentage shares
+- **Added:** savings goal card: progress bar, current vs target, remaining, estimated completion date, 25/50/75/100% timeline
+- **Deleted:** goal box inside Calculation details (replaced by the goal card)
+- **Modified:** index.html, css/style.css, js/script.js (tracks gross interest), app version number to 1.0.7
+
 ## v1_06
 - **Added:** js/inputs.js. Inputs grouped into Account Information, Deposit Configuration, Interest Configuration and Savings Target, with Required/Optional tags
 - **Added:** tier distribution bar (Tier 1 / Tier 2 amounts, share and rate)

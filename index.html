@@ -175,6 +175,54 @@
                 <div class="kpi"><span class="kpi-label">Time to savings goal</span><strong class="kpi-value" id="kpiGoal"></strong></div>
             </div>
 
+            <section class="goal-card" aria-labelledby="goalTitle">
+                <h3 class="perf-title" id="goalTitle">Savings goal</h3>
+                <p class="perf-note" id="goalEmpty">Enter a Savings Goal to see your progress, completion date and timeline.</p>
+                <div id="goalBody" hidden>
+                    <div class="goal-top"><strong class="goal-percent" id="goalPercent"></strong><span id="goalOfTarget"></span></div>
+                    <div class="goal-track" id="goalTrack" role="progressbar" aria-labelledby="goalTitle" aria-valuemin="0" aria-valuemax="100"><span class="goal-fill" id="goalFill"></span></div>
+                    <dl class="stat-grid">
+                        <div><dt>Current balance</dt><dd id="goalCurrent"></dd></div>
+                        <div><dt>Target</dt><dd id="goalTarget"></dd></div>
+                        <div><dt>Remaining</dt><dd id="goalRemaining"></dd></div>
+                        <div><dt>Estimated completion</dt><dd id="goalDate"></dd><small id="goalDuration"></small></div>
+                    </dl>
+                    <div id="goalPlan">
+                        <h4>Projected timeline</h4>
+                        <ol class="timeline" id="goalTimeline"></ol>
+                        <p class="perf-note" id="goalAtEnd"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="perf-card" aria-labelledby="perfTitle">
+                <h3 class="perf-title" id="perfTitle">Savings performance</h3>
+                <div class="seg" id="perfPeriod" role="group" aria-label="Projection period"></div>
+                <p class="perf-note" id="perfCaption"></p>
+                <dl class="stat-grid">
+                    <div class="stat-lead"><dt>Projected final balance</dt><dd id="perfFinal"></dd></div>
+                    <div><dt>Total deposited</dt><dd id="perfDeposited"></dd><small id="perfDepositedNote"></small></div>
+                    <div><dt>Total interest earned</dt><dd id="perfGross"></dd><small>Before tax</small></div>
+                    <div><dt>Estimated withholding tax</dt><dd id="perfTax"></dd><small id="perfTaxNote"></small></div>
+                    <div><dt>Net interest earned</dt><dd id="perfNet"></dd><small>After tax</small></div>
+                    <div><dt>Average monthly growth</dt><dd id="perfGrowth"></dd><small id="perfGrowthNote"></small></div>
+                </dl>
+
+                <h4>Your money vs. interest</h4>
+                <p class="split-summary" id="splitSummary"></p>
+                <div class="split-bar" id="splitBar" aria-hidden="true"><span class="split-deposit" id="splitDeposit"></span><span class="split-net" id="splitNet"></span><span class="split-tax" id="splitTax"></span></div>
+                <table class="split-table">
+                    <caption id="splitCaption"></caption>
+                    <thead><tr><th scope="col">Component</th><th scope="col">Amount</th><th scope="col">Share</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row"><span class="split-key split-deposit"></span>Total contributions</th><td id="splitDepositAmt"></td><td id="splitDepositPct"></td></tr>
+                        <tr class="split-sub"><th scope="row">Gross interest</th><td id="splitGrossAmt"></td><td id="splitGrossPct"></td></tr>
+                        <tr class="split-part"><th scope="row"><span class="split-key split-net"></span>Net interest (you keep)</th><td id="splitNetAmt"></td><td id="splitNetPct"></td></tr>
+                        <tr class="split-part"><th scope="row"><span class="split-key split-tax"></span>Withholding tax (deducted)</th><td id="splitTaxAmt"></td><td id="splitTaxPct"></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
             <div class="details-section">
                 <h3 class="section-title">Calculation details</h3>
                 <div class="result" id="results"></div>
@@ -390,7 +438,7 @@
                                 <li>Pick how often interest is <strong>compounded</strong>: daily, monthly or annually.</li>
                                 <li>Check the <strong>Interest Tiers</strong>: Tier 1 applies up to its maximum balance and Tier 2 to the part above it. Then set the <strong>Withholding Tax</strong>.</li>
                                 <li>Optionally add a <strong>Savings Goal</strong> to see how long it takes to reach it.</li>
-                                <li>Tap <strong>Calculate</strong>, then read the results, the Input Summary and the Growth Chart.</li>
+                                <li>Tap <strong>Calculate</strong>, then read the results, your savings goal progress, the savings performance breakdown and the Growth Chart.</li>
                                 <li>Use <strong>Presets &amp; Default</strong> in the settings menu to load an example scenario, save your own My Default, or export to PDF.</li>
                             </ol>
                             <p>Interest is credited month by month, so a deposit starts earning from the month after it is made. Tax is taken from the interest earned.</p>
@@ -455,6 +503,7 @@
     <script src="js/script.js"></script>
     <script src="js/inputs.js"></script>
     <script src="js/settings.js"></script>
+    <script src="js/performance.js"></script>
     <script src="js/chart.js"></script>
     <script src="js/export.js"></script>
 </body>
