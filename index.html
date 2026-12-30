@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/a11y.css">
     <!-- Chart.js 4.4.9, bundled with the app (MIT, see js/vendor/LICENSE-chartjs.md). -->
+    <script src="js/lock-boot.js"></script>
     <script src="js/vendor/chart.umd.min.js"></script>
 </head>
 <body>
@@ -424,6 +425,29 @@
                     <button type="button" class="danger-btn" id="clearAllBtn">Clear all locally stored data</button>
                     <p class="set-hint">Removes the saved inputs, My Default and your settings from this browser, and returns the calculator to its factory values.</p>
 
+                    <h3 class="set-heading">Backup and restore</h3>
+                    <p class="set-hint">Backup files are not encrypted and contain your amounts. Keep them somewhere private.</p>
+                    <div class="bk-row">
+                        <button type="button" id="backupBtn">Download backup</button>
+                        <button type="button" id="settingsExportBtn">Export settings only</button>
+                        <button type="button" id="restoreBtn">Restore from file</button>
+                    </div>
+                    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+                    <p class="set-hint" id="backupMsg" role="status"></p>
+
+                    <h3 class="set-heading">Using a shared device?</h3>
+                    <p class="set-body">Others who use this browser can see your saved numbers. MariGrow never needs your banking password, PIN or OTP, so never type them here.</p>
+                    <div class="bk-row"><button type="button" id="sharedDeviceBtn">Turn off auto-save and delete inputs</button></div>
+
+                    <h3 class="set-heading">Privacy lock</h3>
+                    <p class="set-hint">Hides the app from casual viewers. It does not encrypt your data, and it locks only when the page is opened or reloaded. Do not reuse a banking PIN or password.</p>
+                    <input type="password" class="bk-input" id="lockPass" aria-label="MariGrow passcode" placeholder="MariGrow passcode" autocomplete="off">
+                    <div class="bk-row">
+                        <button type="button" id="lockToggleBtn">Turn on privacy lock</button>
+                        <button type="button" id="lockNowBtn" hidden>Lock now</button>
+                    </div>
+                    <p class="set-hint" id="lockMsg" role="status"></p>
+
                     <h3 class="set-heading">Safeguards</h3>
                     <div class="set-group set-group-flat">
                         <div class="toggle-row">
@@ -551,6 +575,15 @@
 
     <div class="toast" id="maxToast" role="status" aria-live="polite"></div>
 
+    <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" hidden>
+        <h2 id="lockTitle">MariGrow is locked</h2>
+        <form id="unlockForm">
+            <input type="password" class="bk-input" id="unlockPass" aria-label="MariGrow passcode" autocomplete="off">
+            <div class="bk-row"><button type="submit">Unlock</button><button type="button" id="forgotBtn">Forgot passcode</button></div>
+        </form>
+        <p id="unlockMsg" role="status"></p>
+    </div>
+
     <script src="js/script.js"></script>
     <script src="js/inputs.js"></script>
     <script src="js/dashboard.js"></script>
@@ -560,5 +593,6 @@
     <script src="js/chart.js"></script>
     <script src="js/export.js"></script>
     <script src="js/a11y.js"></script>
+    <script src="js/backup.js"></script>
 </body>
 </html>

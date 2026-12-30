@@ -248,7 +248,7 @@
     // Resolves true when the action may go ahead. With "Confirm before
     // destructive actions" switched off it resolves true without asking.
     window.confirmDestructive = function (opts) {
-        if (!S.confirm) return Promise.resolve(true);
+        if (!S.confirm && !opts.always) return Promise.resolve(true);
         if (confirmResolve) closeConfirm(false);
         return new Promise(resolve => {
             confirmResolve = resolve;
@@ -288,7 +288,8 @@
     const STORED_ITEMS = [
         [STORAGE_KEY, 'Last calculator inputs', 'The numbers you most recently entered, restored when you return.'],
         [DEFAULT_STORAGE_KEY, 'My Default', 'Your own starting values, loaded every time you open MariGrow.'],
-        [SETTINGS_KEY, 'Settings', 'Theme, number format, language and the options in this menu.']
+        [SETTINGS_KEY, 'Settings', 'Theme, number format, language and the options in this menu.'],
+        [LOCK_KEY, 'Privacy lock', 'A scrambled form of your MariGrow passcode, if you turn the lock on.']
     ];
 
     function inspectKey(key) {
@@ -586,7 +587,7 @@
         $('clearAllBtn').addEventListener('click', async () => {
             const ok = await confirmDestructive({
                 title: 'Clear all locally stored data?',
-                message: 'This permanently deletes your saved inputs, My Default and settings from this browser, and returns the calculator to its factory values. It cannot be undone.',
+                message: 'This permanently deletes your saved inputs, My Default and settings from this browser, and returns the calculator to its factory values. Download a backup first if you may want them again. It cannot be undone.',
                 confirmLabel: 'Clear everything'
             });
             if (!ok) return;

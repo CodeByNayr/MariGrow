@@ -1,5 +1,10 @@
 # MariGrow Version History
 
+## v1_11
+- **Added:** JSON backup, settings-only export, validated restore with confirmation and format version check
+- **Added:** shared-device action, optional privacy lock (screen lock, not encryption), banking credential warning
+- **Added:** docs/CLOUD_SYNC.md (design note only)
+
 ## v1_09
 - **Added:** Simple / Detailed dashboard mode (Simple by default, remembered); expandable interest and tax, savings performance, calculation details and input summary
 - **Added:** sticky shortcuts (Overview, Savings Goal, Performance, Growth Chart), Back to top button, js/dashboard.js

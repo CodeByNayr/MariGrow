@@ -51,11 +51,12 @@ const STORAGE_KEY = 'marigrow_inputs_v1';
 // It is declared here, not in settings.js, so the storage helpers below and
 // the Settings panels agree on exactly one name.
 const SETTINGS_KEY = 'marigrow_settings_v1';
+const LOCK_KEY = 'marigrow_lock_v1';
 
 // Shown in Settings > About & Help. Edit these when you ship a new version.
 const APP_INFO = {
     name: 'MariGrow',
-    version: '1.0.9',
+    version: '1.1.0',
     developer: 'Independent developer',
     contact: ''   // optional: add a public email or link and it appears in About
 };

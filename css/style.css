@@ -1743,3 +1743,12 @@ details.details-section[open] > .result { margin-top: 12px; }
 :root[data-accent="blue"] { --primary: #1D6FE0; --primary-dark: #1558B8; }
 :root[data-accent="green"] { --primary: #0B8457; --primary-dark: #086844; }
 :root[data-accent="purple"] { --primary: #7446C8; --primary-dark: #5C34A6; }
+
+/* Backup, restore and privacy lock */
+.bk-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.bk-row button, .bk-input { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); }
+.bk-input { width: 100%; box-sizing: border-box; }
+.lock-screen { position: fixed; inset: 0; z-index: 10000; display: grid; place-content: center; gap: 10px; padding: 24px; background: #fff; color: #1F1F1F; text-align: center; }
+.lock-screen[hidden] { display: none; }
+.lock-screen form { display: grid; gap: 10px; }
+html.mg-locked body > :not(#lockScreen) { visibility: hidden; }
