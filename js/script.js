@@ -50,7 +50,7 @@ const SETTINGS_KEY = 'marigrow_settings_v1';
 // Shown in Settings > About & Help. Edit these when you ship a new version.
 const APP_INFO = {
     name: 'MariGrow',
-    version: '1.0.7',
+    version: '1.0.8',
     developer: 'Independent developer',
     contact: ''   // optional: add a public email or link and it appears in About
 };
@@ -734,28 +734,6 @@ function calculate(options) {
         const el = document.getElementById(id);
         if (el) el.textContent = text;
     });
-
-    // === GROWTH CHART ===
-    // A real month-by-month projection (not just the snapshot periods above)
-    // so the chart shows contributions, interest, and total balance as
-    // smooth, continuous lines over time. Runs out to the savings-goal
-    // date if one was reachable, otherwise a fixed 20-year horizon.
-    const chartMonths = Math.min(Math.max(goalMonthsForChart || 240, 12), 1200);
-    const chartSim = simulateMonthByMonth(balance, monthlyDeposit, chartMonths, compoundType, tier1Max, rate1, rate2, taxRate);
-    const sampleEveryMonths = chartMonths > 60 ? 12 : (chartMonths > 24 ? 3 : 1);
-    const chartPoints = chartSim.history.filter((pt, idx) => idx % sampleEveryMonths === 0 || idx === chartSim.history.length - 1);
-
-    const chartLabels = chartPoints.map(pt => {
-        const y = Math.floor(pt.month / 12);
-        const m = pt.month % 12;
-        if (pt.month === 0) return 'Start';
-        return m === 0 ? `Yr ${y}` : `Yr ${y}, Mo ${m}`;
-    });
-    const chartContributions = chartPoints.map(pt => Number(pt.contributions.toFixed(2)));
-    const chartInterest = chartPoints.map(pt => Number(pt.interest.toFixed(2)));
-    const chartTotal = chartPoints.map(pt => Number(pt.balance.toFixed(2)));
-
-    drawChart(chartLabels, { contributions: chartContributions, interest: chartInterest, total: chartTotal });
 
     // Let the user know if anything they entered was out of range, or if a
     // result couldn't be calculated safely.

@@ -1,5 +1,11 @@
 # MariGrow Version History
 
+## v1_08
+- **Added:** growth chart periods (1, 3, 5, 10, 20 years), monthly and yearly views, detailed tooltips, custom legend with descriptions, comparison with up to two saved scenarios, data table
+- **Added:** Chart.js 4.4.9 bundled in js/vendor; simple SVG chart if it does not load
+- **Deleted:** jsDelivr dependency; automatic chart horizon that ran to the goal date (the goal timeline still shows it)
+- **Modified:** index.html, _headers, css/style.css, js/chart.js (rewritten), js/script.js, js/settings.js, app version number to 1.0.8
+
 ## v1_07
 - **Added:** js/performance.js. Savings performance section (1, 5, 10 or 20 years): final balance, total deposited, gross interest, withholding tax, net interest, average monthly growth
 - **Added:** deposits / net interest / tax stacked bar and table with percentage shares

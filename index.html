@@ -10,7 +10,7 @@
          response headers — see the deployment notes provided separately). -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'none';
-        script-src 'self' https://cdn.jsdelivr.net;
+        script-src 'self';
         style-src 'self' https://fonts.googleapis.com;
         font-src https://fonts.gstatic.com;
         img-src 'self' data:;
@@ -25,12 +25,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <!-- Chart.js pinned to an exact version (no floating "@latest") and loaded
-         with crossorigin so a Subresource Integrity hash can be enforced.
-         Before deploying, generate the hash and add it here — see README-SECURITY.md. -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"
-            crossorigin="anonymous"
-            referrerpolicy="no-referrer"></script>
+    <!-- Chart.js 4.4.9, bundled with the app (MIT, see js/vendor/LICENSE-chartjs.md). -->
+    <script src="js/vendor/chart.umd.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -230,8 +226,29 @@
 
             <div class="chart-container">
                 <h3>Growth Chart</h3>
-                <div class="chart-canvas"><canvas id="growthChart"></canvas></div>
-                <p class="chart-unavailable" id="chartUnavailable">Growth Chart is not available offline.</p>
+                <p class="chart-description" id="chartDescription"></p>
+                <div class="chart-controls">
+                    <div class="control-group"><span id="chartPeriodLabel">Period</span><div class="segmented" id="chartPeriod" role="group" aria-labelledby="chartPeriodLabel"></div></div>
+                    <div class="control-group"><span id="chartViewLabel">View</span><div class="segmented" id="chartView" role="group" aria-labelledby="chartViewLabel"></div></div>
+                </div>
+                <div class="compare-bar">
+                    <button type="button" class="chip-btn" id="pinScenarioBtn">Save for comparison</button>
+                    <button type="button" class="chip-btn" id="clearScenariosBtn" hidden>Clear comparison</button>
+                    <p class="perf-note" id="compareHint" aria-live="polite"></p>
+                </div>
+                <div class="control-group" id="metricPicker" hidden><span id="chartMetricLabel">Compare</span><div class="segmented" id="chartMetric" role="group" aria-labelledby="chartMetricLabel"></div></div>
+                <p class="chart-message" id="chartError" hidden>The chart could not be drawn for these values. Your results above are unaffected.</p>
+                <div id="chartBody">
+                    <ul class="chart-legend" id="chartLegend" aria-label="Chart legend"></ul>
+                    <p class="chart-message" id="chartFallbackNote" hidden>Showing a simple chart because the full chart library did not load.</p>
+                    <div class="chart-canvas"><canvas id="growthChart" role="img" aria-label="Savings growth line chart. The table below has the figures."></canvas><div id="simpleChart" hidden></div></div>
+                    <div class="table-scroll" id="compareSummary" hidden></div>
+                    <details class="chart-data">
+                        <summary>Show figures as a table</summary>
+                        <div class="table-scroll table-tall" id="chartTable" tabindex="0"></div>
+                    </details>
+                </div>
+                <noscript><p class="chart-message">Turn on JavaScript to use the calculator and chart.</p></noscript>
             </div>
         </div>
         </div>
@@ -391,7 +408,7 @@
                         <h3 class="set-heading">Privacy notice and disclaimer</h3>
                         <div class="help-body">
                             <p>MariGrow runs entirely in your browser. The numbers you enter are used only to calculate the results on your screen and, if you allow it, to be remembered on this device.</p>
-                            <p>The developer does not receive, collect, sell or share your inputs. Two items are fetched from third parties when the page loads: the Chart.js library (jsDelivr) and the Poppins font (Google Fonts). Those services can see your IP address and browser details, as with any website you visit.</p>
+                            <p>The developer does not receive, collect, sell or share your inputs. One item is fetched from a third party when the page loads: the Poppins font (Google Fonts). That service can see your IP address and browser details, as with any website you visit.</p>
                             <p>Anyone who can use this browser profile can see the saved numbers. On a shared or public device, turn off auto-save or clear the stored data when you are done.</p>
                         </div>
                     </section>
@@ -475,7 +492,7 @@
                         <h3 class="set-heading">Acknowledgments and third-party libraries</h3>
                         <div class="help-body">
                             <ul class="credit-list">
-                                <li><strong>Chart.js 4.4.9</strong> draws the Growth Chart. MIT License. Delivered by jsDelivr.</li>
+                                <li><strong>Chart.js 4.4.9</strong> draws the Growth Chart. MIT License. Included with MariGrow.</li>
                                 <li><strong>Poppins</strong> is the typeface. SIL Open Font License 1.1. Served by Google Fonts.</li>
                                 <li><strong>MariBank</strong> name and logo are trademarks of their owner, used for identification only.</li>
                             </ul>

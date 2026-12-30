@@ -580,6 +580,7 @@
                 confirmLabel: 'Clear everything'
             });
             if (!ok) return;
+            window.GrowthChart?.clearScenarios();
             const results = STORED_ITEMS.map(([key]) => storageRemove(key));
             if (results.includes(false)) {
                 showToast('Could not clear: browser storage is unavailable');
