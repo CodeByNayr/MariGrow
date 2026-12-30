@@ -56,7 +56,7 @@ const LOCK_KEY = 'marigrow_lock_v1';
 // Shown in Settings > About & Help. Edit these when you ship a new version.
 const APP_INFO = {
     name: 'MariGrow',
-    version: '1.1.0',
+    version: '1.1.3',
     developer: 'Independent developer',
     contact: ''   // optional: add a public email or link and it appears in About
 };
