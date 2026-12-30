@@ -1,14 +1,19 @@
 // === SETTINGS / ABOUT PANEL ===
+let settingsScrollY = 0;
+let settingsOpener = null; // the gear that was used, to hand focus back to
+
 function openSettings() {
+    settingsScrollY = window.scrollY;
     document.getElementById('settingsOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
-    document.getElementById('closeSettingsBtn')?.focus();
+    document.getElementById('closeSettingsBtn')?.focus({ preventScroll: true });
 }
 
 function closeSettings() {
     document.getElementById('settingsOverlay').classList.remove('open');
     document.body.style.overflow = '';
-    document.getElementById('settingsBtn')?.focus();
+    (settingsOpener || document.getElementById('settingsBtn'))?.focus({ preventScroll: true });
+    window.scrollTo({ top: settingsScrollY, behavior: 'instant' });
 }
 
 function closeSettingsOnOverlay(event) {
@@ -50,7 +55,7 @@ const SETTINGS_KEY = 'marigrow_settings_v1';
 // Shown in Settings > About & Help. Edit these when you ship a new version.
 const APP_INFO = {
     name: 'MariGrow',
-    version: '1.0.8',
+    version: '1.0.9',
     developer: 'Independent developer',
     contact: ''   // optional: add a public email or link and it appears in About
 };
@@ -633,10 +638,6 @@ function calculate(options) {
         summaryEl.textContent = '';
         const summaryFragment = document.createDocumentFragment();
 
-        const heading = document.createElement('h3');
-        heading.textContent = 'Input Summary';
-        summaryFragment.appendChild(heading);
-
         const compoundLabelMap = { daily: 'Daily', monthly: 'Monthly', annually: 'Annually' };
         const rateLabel = tier1Max > 0 && rate1 !== rate2
             ? `${rate1}% up to ₱${formatDisplay(tier1Max)}, ${rate2}% above`
@@ -727,13 +728,31 @@ function calculate(options) {
             goalText = y > 0 ? `${y} yr ${m} mo` : `${m} mo`;
         }
     }
+    // Goal progress rounds down so 99.96% never reads as 100%.
+    const progress = savingsGoal > 0 ? Math.min(balance / savingsGoal, 1) * 100 : 0;
+    let goalNote = 'Add a savings goal to track it';
+    if (savingsGoal > 0) {
+        if (goalText === 'Reached') goalNote = 'Goal reached';
+        else if (goalText === 'Not reachable') goalNote = 'Not reachable with these numbers';
+        else goalNote = `${goalText} to reach ₱${formatDisplay(savingsGoal)}`;
+    }
+    const growth = oneYear.total - balance;
+    const growthShare = balance > 0 ? ` (+${Math.round(growth / balance * 1000) / 10}%)` : '';
     [['kpiBalance1', money(oneYear.total)],
+     ['kpiCurrent', money(balance)],
+     ['kpiMonthly', money(monthlyDeposit)],
+     ['kpiMonthlyNote', `${money(monthlyDeposit * 12)} over a year`],
      ['kpiInterest1', money(oneYear.totalInterest)],
-     ['kpiBalance5', money(fiveYears.total)],
-     ['kpiGoal', goalText]].forEach(([id, text]) => {
+     ['kpiProgress', savingsGoal > 0 ? `${Math.floor(progress * 10) / 10}%` : 'No goal'],
+     ['kpiGoal', goalNote],
+     ['kpiGrowth', Number.isFinite(growth) ? `+${money(growth)}` : 'Not available'],
+     ['kpiGrowthNote', `Deposits plus net interest${growthShare}`],
+     ['kpiBalance5', money(fiveYears.total)]].forEach(([id, text]) => {
         const el = document.getElementById(id);
         if (el) el.textContent = text;
     });
+    const progressFill = document.getElementById('kpiProgressFill');
+    if (progressFill) progressFill.style.width = `${progress}%`;
 
     // Let the user know if anything they entered was out of range, or if a
     // result couldn't be calculated safely.

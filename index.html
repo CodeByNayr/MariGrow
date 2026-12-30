@@ -35,6 +35,10 @@
                 <img src="assets/brand/MariGrow_brand_icon.png" alt="MariGrow logo" class="brand-logo">
                 <span class="brand-name" aria-label="MariGrow"><span class="brand-mari">Mari</span><span class="brand-grow">Grow</span></span>
             </div>
+            <div class="mode-switch" role="group" aria-label="Dashboard mode">
+                <button type="button" data-mode="simple" aria-pressed="true">Simple</button>
+                <button type="button" data-mode="detailed" aria-pressed="false">Detailed</button>
+            </div>
             <div class="menu">
                 <button class="settings-btn" id="settingsBtn" type="button" aria-label="Open settings menu" aria-haspopup="menu" aria-expanded="false" aria-controls="settingsMenu">
                     <img src="assets/icons/Setting_icon.png" alt="" width="22" height="22" class="btn-icon-img">
@@ -72,6 +76,14 @@
             </div>
         </header>
 
+        <nav class="dash-nav" id="dashNav" aria-label="Dashboard sections">
+            <button type="button" data-target="secOverview">Overview</button>
+            <button type="button" data-target="secGoal">Savings Goal</button>
+            <button type="button" data-target="secPerf">Performance</button>
+            <button type="button" data-target="secChart">Growth Chart</button>
+            <button type="button" class="nav-gear" id="navSettingsBtn" aria-label="Open settings menu"><img src="assets/icons/Setting_icon.png" alt="" class="btn-icon-img"></button>
+        </nav>
+
         <div class="card">
             <div class="panel-inputs">
             <h2 class="panel-title">Your numbers</h2>
@@ -89,8 +101,15 @@
                 <input type="text" id="monthlyDeposit" value="0" inputmode="decimal" maxlength="13" autocomplete="off">
             </section>
 
-            <section class="in-group" aria-labelledby="grpInterest">
-                <h3 class="in-group-title" id="grpInterest"><span class="in-step" aria-hidden="true">3</span>Interest Configuration</h3>
+            <section class="in-group" aria-labelledby="grpTarget">
+                <h3 class="in-group-title" id="grpTarget"><span class="in-step" aria-hidden="true">3</span>Savings Target</h3>
+                <p class="in-group-desc">An amount to aim for. Leave at 0 to skip the goal estimate.</p>
+                <label for="savingsGoal">Savings Goal (₱) <span class="tag tag-opt">Optional</span></label>
+                <input type="text" id="savingsGoal" value="0" inputmode="decimal" maxlength="16" autocomplete="off">
+            </section>
+
+            <details class="in-group fold" id="advInputs" data-adv>
+                <summary><span class="fold-head"><h3 class="in-group-title" id="grpInterest">Advanced: interest and tax</h3><span class="fold-note" id="advSummary"></span></span></summary>
                 <p class="in-group-desc">How interest is earned and taxed. These are pre-filled, so change them only if your rates differ.</p>
                 <label for="compoundType">Compounding Period <span class="tag tag-req">Required</span></label>
                 <select id="compoundType">
@@ -125,14 +144,7 @@
 
                 <label for="taxRate">Withholding Tax (%) <span class="tag tag-req">Required</span></label>
                 <input type="number" id="taxRate" value="20" step="0.5" min="0" max="100">
-            </section>
-
-            <section class="in-group" aria-labelledby="grpTarget">
-                <h3 class="in-group-title" id="grpTarget"><span class="in-step" aria-hidden="true">4</span>Savings Target</h3>
-                <p class="in-group-desc">An amount to aim for. Leave at 0 to skip the goal estimate.</p>
-                <label for="savingsGoal">Savings Goal (₱) <span class="tag tag-opt">Optional</span></label>
-                <input type="text" id="savingsGoal" value="0" inputmode="decimal" maxlength="16" autocomplete="off">
-            </section>
+            </details>
 
             <div class="action-bar">
                 <div class="calc-status" id="calcStatus" data-state="current">
@@ -162,16 +174,20 @@
                 <button type="button" id="staleRecalcBtn">Recalculate</button>
             </div>
 
-            <div class="summary-box" id="inputSummary"></div>
+            <section class="overview" id="secOverview" aria-labelledby="ovTitle">
+                <h3 class="perf-title" id="ovTitle">Financial overview</h3>
+                <div class="kpi-grid">
+                    <div class="kpi kpi-primary"><span class="kpi-label">Projected balance in 1 year</span><strong class="kpi-value" id="kpiBalance1"></strong></div>
+                    <div class="kpi"><span class="kpi-label">Current savings balance</span><strong class="kpi-value" id="kpiCurrent"></strong><small class="kpi-note" id="kpiCurrentNote">Your starting balance</small></div>
+                    <div class="kpi"><span class="kpi-label">Monthly contributions</span><strong class="kpi-value" id="kpiMonthly"></strong><small class="kpi-note" id="kpiMonthlyNote"></small></div>
+                    <div class="kpi"><span class="kpi-label">Estimated annual interest</span><strong class="kpi-value" id="kpiInterest1"></strong><small class="kpi-note" id="kpiInterest1Note">After tax, first year</small></div>
+                    <div class="kpi"><span class="kpi-label">Savings goal progress</span><strong class="kpi-value" id="kpiProgress"></strong><span class="kpi-track" aria-hidden="true"><span id="kpiProgressFill"></span></span><small class="kpi-note" id="kpiGoal"></small></div>
+                    <div class="kpi"><span class="kpi-label">Estimated growth in 1 year</span><strong class="kpi-value" id="kpiGrowth"></strong><small class="kpi-note" id="kpiGrowthNote"></small></div>
+                    <div class="kpi"><span class="kpi-label">Projected balance in 5 years</span><strong class="kpi-value" id="kpiBalance5"></strong><small class="kpi-note" id="kpiBalance5Note">Same deposits and rates</small></div>
+                </div>
+            </section>
 
-            <div class="kpi-grid" aria-label="Financial summary">
-                <div class="kpi kpi-primary"><span class="kpi-label">Balance in 1 year</span><strong class="kpi-value" id="kpiBalance1"></strong></div>
-                <div class="kpi"><span class="kpi-label">Interest in 1 year</span><strong class="kpi-value" id="kpiInterest1"></strong></div>
-                <div class="kpi"><span class="kpi-label">Balance in 5 years</span><strong class="kpi-value" id="kpiBalance5"></strong></div>
-                <div class="kpi"><span class="kpi-label">Time to savings goal</span><strong class="kpi-value" id="kpiGoal"></strong></div>
-            </div>
-
-            <section class="goal-card" aria-labelledby="goalTitle">
+            <section class="goal-card" id="secGoal" aria-labelledby="goalTitle">
                 <h3 class="perf-title" id="goalTitle">Savings goal</h3>
                 <p class="perf-note" id="goalEmpty">Enter a Savings Goal to see your progress, completion date and timeline.</p>
                 <div id="goalBody" hidden>
@@ -191,8 +207,8 @@
                 </div>
             </section>
 
-            <section class="perf-card" aria-labelledby="perfTitle">
-                <h3 class="perf-title" id="perfTitle">Savings performance</h3>
+            <details class="perf-card fold" id="secPerf" data-adv>
+                <summary><h3 class="perf-title" id="perfTitle">Savings performance</h3></summary>
                 <div class="seg" id="perfPeriod" role="group" aria-label="Projection period"></div>
                 <p class="perf-note" id="perfCaption"></p>
                 <dl class="stat-grid">
@@ -217,14 +233,9 @@
                         <tr class="split-part"><th scope="row"><span class="split-key split-tax"></span>Withholding tax (deducted)</th><td id="splitTaxAmt"></td><td id="splitTaxPct"></td></tr>
                     </tbody>
                 </table>
-            </section>
+            </details>
 
-            <div class="details-section">
-                <h3 class="section-title">Calculation details</h3>
-                <div class="result" id="results"></div>
-            </div>
-
-            <div class="chart-container">
+            <div class="chart-container" id="secChart">
                 <h3>Growth Chart</h3>
                 <p class="chart-description" id="chartDescription"></p>
                 <div class="chart-controls">
@@ -250,6 +261,16 @@
                 </div>
                 <noscript><p class="chart-message">Turn on JavaScript to use the calculator and chart.</p></noscript>
             </div>
+
+            <details class="details-section fold" data-adv>
+                <summary><h3 class="section-title">Calculation details</h3></summary>
+                <div class="result" id="results"></div>
+            </details>
+
+            <details class="summary-fold fold" data-adv>
+                <summary><h3 class="section-title">Input summary</h3></summary>
+                <div class="summary-box" id="inputSummary"></div>
+            </details>
         </div>
         </div>
     </div>
@@ -451,9 +472,10 @@
                         <h3 class="set-heading">How to use the calculator</h3>
                         <div class="help-body">
                             <ol>
+                                <li>Choose <strong>Simple</strong> or <strong>Detailed</strong> at the top. Simple keeps advanced sections closed; tap a section to open it.</li>
                                 <li>Enter your <strong>Account Balance</strong> and your <strong>Monthly Deposit</strong>.</li>
                                 <li>Pick how often interest is <strong>compounded</strong>: daily, monthly or annually.</li>
-                                <li>Check the <strong>Interest Tiers</strong>: Tier 1 applies up to its maximum balance and Tier 2 to the part above it. Then set the <strong>Withholding Tax</strong>.</li>
+                                <li>Open <strong>Advanced: interest and tax</strong> to check the <strong>Interest Tiers</strong>: Tier 1 applies up to its maximum balance and Tier 2 to the part above it. Then set the <strong>Withholding Tax</strong>.</li>
                                 <li>Optionally add a <strong>Savings Goal</strong> to see how long it takes to reach it.</li>
                                 <li>Tap <strong>Calculate</strong>, then read the results, your savings goal progress, the savings performance breakdown and the Growth Chart.</li>
                                 <li>Use <strong>Presets &amp; Default</strong> in the settings menu to load an example scenario, save your own My Default, or export to PDF.</li>
@@ -515,10 +537,13 @@
         </div>
     </div>
 
+    <button type="button" class="to-top" id="toTopBtn" hidden><span aria-hidden="true">&uarr;</span> Back to top</button>
+
     <div class="toast" id="maxToast" role="status" aria-live="polite"></div>
 
     <script src="js/script.js"></script>
     <script src="js/inputs.js"></script>
+    <script src="js/dashboard.js"></script>
     <script src="js/settings.js"></script>
     <script src="js/performance.js"></script>
     <script src="js/chart.js"></script>

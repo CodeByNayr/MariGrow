@@ -10,7 +10,7 @@
     const COMPOUND = [['daily', 'Daily'], ['monthly', 'Monthly'], ['annually', 'Annually']];
     const THEMES = [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']];
     const LANGS = ['en', 'fil'];
-    const DEFAULTS = { locale: 'en-PH', compound: 'monthly', goal: 0, theme: 'system', lang: 'en', autoSave: true, confirm: true, autoCalc: true };
+    const DEFAULTS = { locale: 'en-PH', compound: 'monthly', goal: 0, theme: 'system', lang: 'en', autoSave: true, confirm: true, autoCalc: true, dashMode: 'simple' };
 
     // True only when nothing has ever been saved on this device, so the
     // General defaults apply to a genuine first launch and never overwrite
@@ -34,6 +34,7 @@
                 out.autoSave = raw.autoSave !== false;
                 out.confirm = raw.confirm !== false;
                 out.autoCalc = raw.autoCalc !== false;
+                if (raw.dashMode === 'detailed') out.dashMode = 'detailed';
                 const g = Number(raw.goal);
                 if (Number.isFinite(g)) out.goal = Math.min(Math.max(g, 0), LIMITS.savingsGoal.max);
             }
@@ -61,6 +62,8 @@
     setDisplayLocale(S.locale);
     setAutoSave(S.autoSave);
     InputStatus.setAuto(S.autoCalc);
+    Dashboard.setMode(S.dashMode);
+    Dashboard.onModeChange(mode => { S.dashMode = mode; saveSettings(); });
 
     const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     if (media && media.addEventListener) {
@@ -499,6 +502,7 @@
         applyTheme(); applyLang(); setDisplayLocale(S.locale);
         setAutoSave(S.autoSave);
         InputStatus.setAuto(S.autoCalc);
+        Dashboard.setMode(S.dashMode);
         drawAutoCalc();
     }
 
@@ -613,6 +617,7 @@
 
     // --- Dropdown menu ---
     const trigger = $('settingsBtn'), menu = $('settingsMenu'), overlay = $('settingsOverlay');
+    const returnToGear = () => (settingsOpener || trigger).focus({ preventScroll: true });
     const items = () => Array.prototype.slice.call(menu.querySelectorAll('.menu-item'));
 
     function setMenu(open) {
@@ -637,14 +642,22 @@
     }
 
     function initMenu() {
+        $('navSettingsBtn').addEventListener('click', e => {
+            e.stopPropagation(); // the outside-click handler would close the menu again
+            settingsOpener = e.currentTarget;
+            setMenu(true);
+            setTimeout(() => items()[0].focus({ preventScroll: true }), 50);
+        });
+
         trigger.addEventListener('click', () => {
+            settingsOpener = trigger;
             const open = !menu.classList.contains('open');
             setMenu(open);
             // Wait a beat: the menu is still visibility:hidden for the first frame, which blocks focus.
-            if (open) setTimeout(() => items()[0].focus(), 50);
+            if (open) setTimeout(() => items()[0].focus({ preventScroll: true }), 50);
         });
 
-        $('menuCloseBtn').addEventListener('click', () => { setMenu(false); trigger.focus(); });
+        $('menuCloseBtn').addEventListener('click', () => { setMenu(false); returnToGear(); });
 
         menu.addEventListener('keydown', e => {
             const list = items(), i = list.indexOf(document.activeElement);
@@ -652,12 +665,12 @@
             else if (e.key === 'ArrowUp') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
             else if (e.key === 'Home') { e.preventDefault(); list[0].focus(); }
             else if (e.key === 'End') { e.preventDefault(); list[list.length - 1].focus(); }
-            else if (e.key === 'Escape') { setMenu(false); trigger.focus(); }
+            else if (e.key === 'Escape') { setMenu(false); returnToGear(); }
             else if (e.key === 'Tab') { setMenu(false); }
         });
 
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); trigger.focus(); }
+            if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); returnToGear(); }
         });
 
         document.addEventListener('click', e => {

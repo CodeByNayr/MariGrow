@@ -1389,8 +1389,7 @@ select:disabled {
 /* === DESKTOP DASHBOARD (1000px and wider) === */
 /* Dashboard-only elements stay hidden on phones and tablets. */
 .panel-title,
-.section-title,
-.kpi-grid { display: none; }
+.section-title { display: none; }
 
 @media screen and (min-width: 1000px) {
     :root { --panel-bg: #FFF6EF; --hero-bg: #B84A00; }
@@ -1438,35 +1437,12 @@ select:disabled {
     .panel-outputs .results-title { order: 0; }
     /* Stays in view when Calculate is pressed further down the page. */
     .panel-outputs .input-warning { order: 0; position: sticky; top: 16px; z-index: 5; }
-    .panel-outputs .kpi-grid { order: 1; }
+    .panel-outputs .overview { order: 1; }
     .panel-outputs .goal-card { order: 2; }
     .panel-outputs .perf-card { order: 3; }
     .panel-outputs .chart-container { order: 4; }
     .panel-outputs .details-section { order: 5; }
-    .panel-outputs .summary-box { order: 6; }
-
-    .kpi-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 16px;
-    }
-    .kpi {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        min-width: 0;
-        padding: 18px;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: 0 4px 18px var(--shadow);
-    }
-    /* The headline figure: full-width, filled. */
-    .kpi-primary { grid-column: 1 / -1; padding: 24px; background: var(--hero-bg); border-color: var(--hero-bg); color: #fff; }
-    .kpi-primary .kpi-label { color: #fff; font-size: 15px; }
-    .kpi-primary .kpi-value { font-size: clamp(34px, 3vw, 48px); line-height: 1.15; }
-    .kpi-label { font-size: 13px; color: var(--text-muted); }
-    .kpi-value { font-size: 24px; font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .panel-outputs .summary-fold { order: 6; }
 
     .chart-container,
     .details-section {
@@ -1508,20 +1484,15 @@ select:disabled {
     .summary-box h3 { grid-column: 1 / -1; }
 }
 
-/* Enough room for the three supporting figures in one row. */
-@media screen and (min-width: 1200px) {
-    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 /* Keep the calculator in reach while reading long results. It scrolls on its
    own, with the action buttons pinned to its bottom edge. Skipped on very
    short windows, where there is no room to pin anything. */
 @media screen and (min-width: 1000px) and (min-height: 600px) {
     .panel-inputs {
         position: sticky;
-        top: 16px;
-        max-height: calc(100vh - 125px); /* 125px = header above it */
-        max-height: calc(100dvh - 125px);
+        top: 72px; /* below the sticky section shortcuts */
+        max-height: calc(100vh - 185px); /* 185px = header and shortcuts above it */
+        max-height: calc(100dvh - 185px);
         overflow-y: auto;
         padding-bottom: 0;
         scroll-padding-bottom: 210px;
@@ -1695,3 +1666,75 @@ input.is-changed, select.is-changed { border-color: var(--brand-blue); box-shado
 }
 .split-table thead th { white-space: nowrap; }
 .stat-lead dd { font-size: clamp(20px, 6.2vw, 26px); }
+
+/* === DASHBOARD MODE + SECTION SHORTCUTS === */
+:root { --hero-bg: #B84A00; }
+:root[data-theme="dark"] { --hero-bg: #A84300; }
+@media (prefers-color-scheme: dark) { :root[data-theme="system"] { --hero-bg: #A84300; } }
+
+.mode-switch { display: flex; gap: 2px; margin-left: auto; margin-right: 8px; padding: 3px; background: var(--secondary-bg); border-radius: 12px; }
+.mode-switch button { width: auto; min-height: 36px; margin: 0; padding: 4px 10px; font-size: 12px; background: transparent; color: var(--text-muted); border-radius: 9px; }
+.mode-switch button:hover { background: var(--hover); }
+.mode-switch button[aria-pressed="true"] { background: var(--card-bg); color: var(--primary-dark); box-shadow: 0 1px 4px var(--shadow); }
+
+.dash-nav { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; margin: 0 0 12px; padding: 8px 0; overflow-x: auto; background: var(--background); scrollbar-width: none; }
+.dash-nav button { flex: 1 0 auto; width: auto; min-height: 40px; margin: 0; padding: 6px 10px; font-size: 12px; white-space: nowrap; background: var(--secondary-bg); color: var(--primary-dark); border: 1px solid var(--border); border-radius: 999px; }
+.dash-nav button:hover { background: var(--hover); }
+.dash-nav button[aria-current="true"] { background: var(--hero-bg); border-color: var(--hero-bg); color: #fff; }
+.dash-nav .nav-gear { display: none; flex: 0 0 40px; padding: 0; }
+.dash-nav.is-stuck .nav-gear { display: flex; position: sticky; right: 0; }
+#secOverview, #secGoal, #secPerf, #secChart { scroll-margin-top: 68px; }
+
+.to-top { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; width: auto; min-height: 44px; margin: 0; padding: 8px 16px; font-size: 13px; border-radius: 999px; box-shadow: 0 4px 16px var(--shadow); }
+.to-top[hidden] { display: none; }
+@media (max-width: 380px) { .to-top { bottom: 150px; } .mode-switch button { padding: 4px 8px; } }
+
+/* === FINANCIAL OVERVIEW === */
+.overview { margin-top: 18px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.kpi { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 4px 18px var(--shadow); }
+.kpi-label { font-size: 12px; color: var(--text-muted); }
+.kpi-value { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi-note { font-size: 11px; line-height: 1.4; color: var(--text-muted); }
+.kpi-primary { grid-column: 1 / -1; padding: 18px; background: var(--hero-bg); border-color: var(--hero-bg); color: #fff; }
+.kpi-primary .kpi-label { color: #fff; font-size: 14px; }
+.kpi-primary .kpi-value { font-size: clamp(30px, 3vw, 48px); line-height: 1.15; }
+.kpi-track { display: block; height: 6px; overflow: hidden; border-radius: 999px; background: var(--border); }
+.kpi-track span { display: block; height: 100%; width: 0; background: var(--primary); }
+@media screen and (min-width: 1000px) {
+    .overview { margin-top: 0; }
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .kpi { padding: 18px; }
+    .kpi-value { font-size: 22px; }
+}
+
+/* === EXPANDABLE SECTIONS === */
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "Show"; flex: none; font-size: 12px; font-weight: 600; color: var(--primary-dark); }
+.fold[open] > summary::after { content: "Hide"; }
+.fold > summary h3 { margin: 0; }
+.fold > summary .section-title { display: block; font-size: 16px; font-weight: 600; color: var(--text); }
+.fold-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fold-note { font-size: 11.5px; color: var(--text-muted); }
+details.details-section, .summary-fold { margin-top: 18px; }
+details.details-section[open] > .result { margin-top: 12px; }
+.summary-fold .summary-box { margin-top: 10px; }
+@media screen and (min-width: 1000px) {
+    .panel-outputs > details.details-section, .panel-outputs > .summary-fold { margin-top: 0; }
+    .summary-fold { padding: 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; }
+    .summary-fold .summary-box { padding: 0; background: none; }
+}
+@media screen and (min-width: 1700px) { .panel-outputs > details.details-section { align-self: start; grid-column: 2; } }
+
+@media print {
+    .mode-switch, .dash-nav, .to-top { display: none !important; }
+    .fold > summary::after { display: none; }
+}
+/* Narrow phones: keep the logo clear of the mode switch. */
+@media (max-width: 400px) {
+    .brand-logo { display: none; }
+    .brand-name { font-size: 18px; }
+    .mode-switch { margin-right: 4px; }
+}
+@media print { .kpi-primary, .kpi-track, .kpi-track span { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .kpi { box-shadow: none; } }

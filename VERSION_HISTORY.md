@@ -1,5 +1,12 @@
 # MariGrow Version History
 
+## v1_09
+- **Added:** Simple / Detailed dashboard mode (Simple by default, remembered); expandable interest and tax, savings performance, calculation details and input summary
+- **Added:** sticky shortcuts (Overview, Savings Goal, Performance, Growth Chart), Back to top button, js/dashboard.js
+- **Added:** Financial overview on all screen sizes: current balance, monthly contributions, annual interest, goal progress, projected balances, growth
+- **Deleted:** separate "Time to savings goal" card (now under goal progress)
+- **Modified:** index.html, css/style.css, js/script.js, js/settings.js (scroll position kept when settings open and close), app version number to 1.0.9
+
 ## v1_08
 - **Added:** growth chart periods (1, 3, 5, 10, 20 years), monthly and yearly views, detailed tooltips, custom legend with descriptions, comparison with up to two saved scenarios, data table
 - **Added:** Chart.js 4.4.9 bundled in js/vendor; simple SVG chart if it does not load
