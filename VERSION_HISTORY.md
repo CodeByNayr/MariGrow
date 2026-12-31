@@ -1,9 +1,10 @@
 # MariGrow Version History
 
-Newest first. Current version: **v1_16** (app 1.1.6).
+Newest first. Current version: **v1_17** (app 1.1.7).
 
 | Version | Highlights |
 |---|---|
+| v1_17 | Responsive Settings window, sidebar widths and mobile drawer |
 | v1_16 | Personalization, data and privacy layout |
 | v1_15 | Clearer General and Calculator settings |
 | v1_14 | Desktop Settings sidebar and card layout |

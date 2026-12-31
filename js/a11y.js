@@ -106,6 +106,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     nav.prepend(make('p', 'set-brand', 'MariGrow Settings'));
     body.before(nav);
+    // Below 768px the same navigation slides in as a drawer.
+    const panelEl = body.closest('.settings-panel'), head = panelEl.querySelector('.settings-panel-header');
+    const burger = make('button', 'set-menu-btn', '\u2630'), scrim = make('button', 'set-scrim');
+    burger.type = scrim.type = 'button';
+    burger.setAttribute('aria-label', 'Settings sections');
+    scrim.setAttribute('aria-label', 'Close section menu');
+    scrim.tabIndex = -1;
+    head.prepend(burger);
+    panelEl.append(scrim);
+    const drawer = open => {
+      open = open && matchMedia('(max-width: 767px)').matches;
+      panelEl.classList.toggle('nav-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      body.inert = head.inert = open;
+      if (open) setTimeout(() => (nav.querySelector('[aria-current="true"]') || tabs[0]).focus(), 60);
+    };
+    panelEl.addEventListener('set-drawer', e => drawer(e.detail));
+    burger.onclick = () => drawer(true);
+    scrim.onclick = () => { drawer(false); burger.focus(); };
+    nav.addEventListener('click', e => { if (e.target.closest('button') && panelEl.classList.contains('nav-open')) { drawer(false); burger.focus(); } });
+    panelEl.addEventListener('keydown', e => { if (e.key === 'Escape' && panelEl.classList.contains('nav-open')) { e.stopPropagation(); drawer(false); burger.focus(); } });
+    matchMedia('(max-width: 767px)').addEventListener('change', () => drawer(false));
     const sync = () => tabs.forEach((t, i) => t.setAttribute('aria-current', !!body.querySelector(`[data-section="${items[i].dataset.section}"]:not([hidden])`)));
     new MutationObserver(sync).observe(body, { subtree: true, attributeFilter: ['hidden'] });
     sync();

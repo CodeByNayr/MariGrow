@@ -38,8 +38,8 @@ input[aria-invalid="true"] { border-color: #B3261E; border-width: 2px; }
 .set-card + .set-card { margin-top: 20px; }
 .settings-panel-body .set-card > :first-child { margin-top: 0; }
 
-@media screen and (min-width: 900px) {
-  .settings-panel { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+@media screen and (min-width: 768px) {
+  .settings-panel { display: grid; grid-template-columns: var(--side, 200px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
   .settings-panel-header { grid-column: 1 / -1; padding: 14px 24px; }
   .set-tabs { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 4px; padding: 16px 12px; overflow-y: auto; border-right: 1px solid var(--border); background: var(--secondary-bg); }
   .set-brand { display: block; margin: 0 10px 10px; font-weight: 600; }
@@ -50,8 +50,8 @@ input[aria-invalid="true"] { border-color: #B3261E; border-width: 2px; }
   .set-tab-text { display: flex; flex-direction: column; }
   .set-tab-title { font-size: 14px; }
   .set-tab-desc { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
-  .settings-panel-body { max-width: 1100px; padding: 24px 28px 40px; }
-  .set-section:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .settings-panel-body { max-width: none; margin: 0; padding: 24px clamp(16px, 2.2vw, 32px) 40px; }
+  .set-section:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
   .set-section > * { grid-column: 1 / -1; min-width: 0; }
   .set-section > .set-card, .set-section > .set-group:not(.set-group-flat), .set-section > .help-block { grid-column: auto; margin: 0; }
   .set-section > .set-card.wide { grid-column: 1 / -1; }
@@ -59,4 +59,30 @@ input[aria-invalid="true"] { border-color: #B3261E; border-width: 2px; }
   .set-card .set-group { background: var(--card-bg); }
   .set-card.danger { border-color: #B3261E; }
   .set-section > .reset-preset-btn { justify-self: start; width: auto; }
+}
+
+/* === SETTINGS: DESKTOP WINDOW AND SIDEBAR WIDTHS === */
+.set-menu-btn, .set-scrim { display: none; }
+@media screen and (min-width: 768px) and (max-width: 1439px) { .set-tab-desc { display: none !important; } }
+@media screen and (min-width: 1024px) {
+  .settings-overlay { align-items: center; justify-content: center; background: rgba(0, 0, 0, .5); }
+  .settings-panel { width: min(1600px, calc(100% - 48px)); height: calc(100dvh - 48px); border-radius: 16px; box-shadow: 0 24px 64px rgba(0, 0, 0, .28); }
+  .settings-panel-header { padding: 14px 24px; }
+}
+@media screen and (min-width: 1280px) { .settings-panel { --side: 220px; } }
+@media screen and (min-width: 1440px) { .settings-panel { --side: 240px; } }
+@media screen and (min-width: 1920px) { .settings-panel { --side: 260px; } }
+
+/* === SETTINGS: MOBILE DRAWER === */
+@media screen and (max-width: 767px) {
+  .settings-panel { position: relative; overflow: hidden; }
+  .set-menu-btn { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; font-size: 22px; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 10px; }
+  .set-tabs { position: absolute; z-index: 3; inset: 0 auto 0 0; width: min(300px, 84%); flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; padding: 16px 12px; overflow-y: auto; background: var(--card-bg); transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s; }
+  .nav-open .set-tabs { transform: none; visibility: visible; }
+  .nav-open .set-scrim { display: block; position: absolute; z-index: 2; inset: 0; width: 100%; margin: 0; border: 0; border-radius: 0; background: rgba(0, 0, 0, .45); }
+  .set-brand { display: block; margin: 0 10px 8px; font-weight: 600; }
+  .set-tabs button { display: flex; flex-shrink: 0; align-items: center; gap: 12px; width: 100%; min-height: 56px; text-align: left; }
+  .set-tabs .menu-ico { display: flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; }
+  .set-tab-text { display: flex; flex-direction: column; }
+  .set-tab-desc { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
 }

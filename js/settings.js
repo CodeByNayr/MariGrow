@@ -672,36 +672,23 @@
         $('settingsOverlay').querySelector('.settings-panel').scrollTop = 0;
     }
 
-    // Wide screens skip the full-screen menu: the Settings sidebar replaces it.
-    const desktop = matchMedia('(min-width: 900px)');
+    // The gear opens Settings directly. Phones start with the section drawer open.
     function openFromGear(gear) {
         settingsOpener = gear;
         setMenu(false);
         const current = document.querySelector('.set-section:not([hidden])');
         showSection(current ? current.dataset.section : 'general');
         openSettings();
+        overlay.querySelector('.settings-panel').dispatchEvent(new CustomEvent('set-drawer', { detail: true }));
     }
 
     function initMenu() {
-        const popup = () => trigger.setAttribute('aria-haspopup', desktop.matches ? 'dialog' : 'menu');
-        desktop.addEventListener('change', popup);
-        popup();
+        trigger.setAttribute('aria-haspopup', 'dialog');
         $('navSettingsBtn').addEventListener('click', e => {
-            e.stopPropagation(); // the outside-click handler would close the menu again
-            if (desktop.matches) return openFromGear(e.currentTarget);
-            settingsOpener = e.currentTarget;
-            setMenu(true);
-            setTimeout(() => items()[0].focus({ preventScroll: true }), 50);
+            e.stopPropagation();
+            openFromGear(e.currentTarget);
         });
-
-        trigger.addEventListener('click', () => {
-            if (desktop.matches) return openFromGear(trigger);
-            settingsOpener = trigger;
-            const open = !menu.classList.contains('open');
-            setMenu(open);
-            // Wait a beat: the menu is still visibility:hidden for the first frame, which blocks focus.
-            if (open) setTimeout(() => items()[0].focus({ preventScroll: true }), 50);
-        });
+        trigger.addEventListener('click', () => openFromGear(trigger));
 
         $('menuCloseBtn').addEventListener('click', () => { setMenu(false); returnToGear(); });
 
