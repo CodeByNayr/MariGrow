@@ -95,12 +95,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const nav = make('nav', 'set-tabs');
     nav.setAttribute('aria-label', 'Settings sections');
     const tabs = items.map(item => {
-      const t = make('button', '', item.textContent.trim());
+      const t = make('button');
       t.type = 'button';
+      const text = make('span', 'set-tab-text');
+      text.append(make('span', 'set-tab-title', item.dataset.label), make('span', 'set-tab-desc', item.dataset.desc));
+      t.append(item.querySelector('.menu-ico').cloneNode(true), text);
       t.onclick = () => { item.click(); body.scrollTop = 0; };
       nav.append(t);
       return t;
     });
+    nav.prepend(make('p', 'set-brand', 'MariGrow Settings'));
     body.before(nav);
     const sync = () => tabs.forEach((t, i) => t.setAttribute('aria-current', !!body.querySelector(`[data-section="${items[i].dataset.section}"]:not([hidden])`)));
     new MutationObserver(sync).observe(body, { subtree: true, attributeFilter: ['hidden'] });

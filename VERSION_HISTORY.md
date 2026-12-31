@@ -1,9 +1,10 @@
 # MariGrow Version History
 
-Newest first. Current version: **v1_13** (app 1.1.3).
+Newest first. Current version: **v1_14** (app 1.1.4).
 
 | Version | Highlights |
 |---|---|
+| v1_14 | Desktop Settings sidebar and card layout |
 | v1_13 | Version history rebuilt and polished |
 | v1_12 | Not recorded |
 | v1_11 | Backup, restore and privacy lock |
@@ -18,6 +19,12 @@ Newest first. Current version: **v1_13** (app 1.1.3).
 | v1_02 | Desktop dashboard |
 | v1_01 | Version history added |
 | v1_00 | First release |
+
+## v1_14
+
+- **Added:** permanent Settings sidebar with icons and descriptions on screens 900px and wider; two-column card layout up to 1,100px wide
+- **Modified:** the gear opens Settings directly on desktop; section titles match menu names; new Data Management icon; app version number to 1.1.4
+- **Removed:** descriptions from the small-screen tab labels
 
 ## v1_13
 

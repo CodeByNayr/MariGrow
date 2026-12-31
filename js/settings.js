@@ -649,15 +649,30 @@
         $('settingsOverlay').querySelector('.settings-panel').scrollTop = 0;
     }
 
+    // Wide screens skip the full-screen menu: the Settings sidebar replaces it.
+    const desktop = matchMedia('(min-width: 900px)');
+    function openFromGear(gear) {
+        settingsOpener = gear;
+        setMenu(false);
+        const current = document.querySelector('.set-section:not([hidden])');
+        showSection(current ? current.dataset.section : 'general');
+        openSettings();
+    }
+
     function initMenu() {
+        const popup = () => trigger.setAttribute('aria-haspopup', desktop.matches ? 'dialog' : 'menu');
+        desktop.addEventListener('change', popup);
+        popup();
         $('navSettingsBtn').addEventListener('click', e => {
             e.stopPropagation(); // the outside-click handler would close the menu again
+            if (desktop.matches) return openFromGear(e.currentTarget);
             settingsOpener = e.currentTarget;
             setMenu(true);
             setTimeout(() => items()[0].focus({ preventScroll: true }), 50);
         });
 
         trigger.addEventListener('click', () => {
+            if (desktop.matches) return openFromGear(trigger);
             settingsOpener = trigger;
             const open = !menu.classList.contains('open');
             setMenu(open);
@@ -688,7 +703,8 @@
         items().forEach(btn => btn.addEventListener('click', () => {
             setMenu(false);
             showSection(btn.dataset.section);
-            openSettings();
+            // Switching from the sidebar keeps focus and page position.
+            if (!overlay.classList.contains('open')) openSettings();
         }));
 
         // Escape closes the sheet; Tab stays inside it while it is open.
