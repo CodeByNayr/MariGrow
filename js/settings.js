@@ -49,6 +49,29 @@
         return storageSet(SETTINGS_KEY, JSON.stringify(S));
     }
 
+    // Saves, then says so (or says it failed) in the heading of the card used.
+    let noteTimer;
+    function savePref(control) {
+        const ok = saveSettings();
+        const note = control.closest('.set-card').querySelector('.saved-note');
+        clearTimeout(noteTimer);
+        document.querySelectorAll('.saved-note').forEach(n => { n.textContent = ''; });
+        note.classList.toggle('failed', !ok);
+        note.textContent = ok ? '✓ Saved' : 'Not saved: browser storage failed';
+        if (ok) noteTimer = setTimeout(() => { note.textContent = ''; }, 2500);
+    }
+
+    // A group of fixed buttons where exactly one is pressed.
+    function bindChoices(box, get, pick) {
+        const buttons = box.querySelectorAll('button[data-value]');
+        function draw() {
+            buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === get())));
+        }
+        buttons.forEach(b => b.addEventListener('click', () => { pick(b.dataset.value); draw(); }));
+        draw();
+        return draw;
+    }
+
     const $ = id => document.getElementById(id);
 
     // --- Theme, language and number format (applied before first paint of results) ---
@@ -107,10 +130,10 @@
     const prefFormat = $('prefFormat');
     const prefGoal = $('prefGoal');
     const prefLang = $('prefLang');
-    let drawPrefCompound, drawPrefTheme;
+    let drawPrefCompound, drawPrefTheme, drawPrefAccent;
 
     function updateFormatExample() {
-        $('prefFormatExample').textContent = 'Example: ₱' + (1234567.89).toLocaleString(S.locale, {
+        $('prefFormatExample').textContent = '₱' + (1234567.89).toLocaleString(S.locale, {
             minimumFractionDigits: 2, maximumFractionDigits: 2
         });
     }
@@ -118,7 +141,7 @@
     function syncGeneral() {
         prefFormat.value = S.locale;
         prefLang.value = S.lang;
-        $('prefAccent').value = S.accent;
+        drawPrefAccent();
         prefGoal.value = formatNumber(S.goal);
         updateFormatExample();
         drawPrefCompound();
@@ -126,26 +149,26 @@
     }
 
     function initGeneral() {
-        $('prefAccent').addEventListener('change', e => {
-            S.accent = e.target.value; saveSettings(); applyTheme(); calculate();
+        drawPrefAccent = bindChoices($('prefAccent'), () => S.accent, v => {
+            S.accent = v; savePref($('prefAccent')); applyTheme(); calculate();
         });
         drawPrefCompound = buildSeg($('prefCompound'), COMPOUND, () => S.compound, v => {
-            S.compound = v; saveSettings();
+            S.compound = v; savePref($('prefCompound'));
         });
-        drawPrefTheme = buildSeg($('prefTheme'), THEMES, () => S.theme, v => {
-            S.theme = v; saveSettings(); applyTheme(); calculate();
+        drawPrefTheme = bindChoices($('prefTheme'), () => S.theme, v => {
+            S.theme = v; savePref($('prefTheme')); applyTheme(); calculate();
         });
 
         prefFormat.addEventListener('change', () => {
             if (!(prefFormat.value in LOCALES)) return;
             S.locale = prefFormat.value;
-            saveSettings(); setDisplayLocale(S.locale); updateFormatExample(); calculate();
+            savePref(prefFormat); setDisplayLocale(S.locale); updateFormatExample(); calculate();
         });
 
         prefLang.addEventListener('change', () => {
             if (!LANGS.includes(prefLang.value)) return;
             S.lang = prefLang.value;
-            saveSettings(); applyLang();
+            savePref(prefLang); applyLang();
         });
 
         prefGoal.addEventListener('focus', () => {
@@ -156,7 +179,7 @@
             cleanCurrencyTyping(prefGoal);
             const v = parseFloat(prefGoal.value);
             S.goal = isNaN(v) ? 0 : Math.min(Math.max(v, 0), LIMITS.savingsGoal.max);
-            saveSettings();
+            savePref(prefGoal);
         });
         prefGoal.addEventListener('blur', () => { prefGoal.value = formatNumber(S.goal); });
     }

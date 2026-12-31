@@ -4,8 +4,9 @@
         'Settings': 'Mga Setting', 'General Settings': 'Pangkalahatan', 'Calculator Settings': 'Calculator',
         'Personalization': 'Pag-personalize', 'Data Management': 'Pamamahala ng Data',
         'Privacy & Security': 'Privacy at Seguridad', 'About & Help': 'Tungkol at Tulong',
-        'Overview': 'Buod', 'Savings Goal': 'Layuning Ipon', 'Currency': 'Pera', 'Theme': 'Tema',
-        'Language': 'Wika', 'Accent color': 'Kulay ng diin', 'Compounding': 'Pag-compound',
+        'Overview': 'Buod', 'Savings Goal': 'Layuning Ipon', 'Currency': 'Pera', 'Regional preferences': 'Mga kagustuhang panrehiyon', 'Appearance': 'Hitsura',
+        'Interest configuration': 'Ayos ng interes', 'Calculation preferences': 'Mga kagustuhan sa pagkalkula', 'Theme': 'Tema',
+        'Language': 'Wika', 'Accent color': 'Kulay ng diin', 'Compounding frequency': 'Dalas ng pag-compound',
         'Withholding tax (%)': 'Buwis na kinakaltas (%)', 'Monthly deposit (₱)': 'Buwanang deposito (₱)',
         'Export': 'I-export', 'Storage status': 'Kalagayan ng storage', 'Cancel': 'Kanselahin'
     };

@@ -1,9 +1,10 @@
 # MariGrow Version History
 
-Newest first. Current version: **v1_14** (app 1.1.4).
+Newest first. Current version: **v1_15** (app 1.1.5).
 
 | Version | Highlights |
 |---|---|
+| v1_15 | Clearer General and Calculator settings |
 | v1_14 | Desktop Settings sidebar and card layout |
 | v1_13 | Version history rebuilt and polished |
 | v1_12 | Not recorded |
@@ -19,6 +20,11 @@ Newest first. Current version: **v1_14** (app 1.1.4).
 | v1_02 | Desktop dashboard |
 | v1_01 | Version history added |
 | v1_00 | First release |
+
+## v1_15
+
+- **Added:** theme previews, accent color swatches, number format preview, saved confirmation
+- **Modified:** General split into Regional preferences and Appearance; Calculator Settings split into three groups with two-column fields; currency shown as a fixed default
 
 ## v1_14
 

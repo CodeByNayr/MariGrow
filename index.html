@@ -296,72 +296,54 @@
             <div class="settings-panel-body">
 
                 <section class="set-section" id="secGeneral" data-section="general" data-title="General Settings" hidden>
-                    <div class="set-card">
-<h3>Region and format</h3>
-<label for="prefCurrency">Currency</label>
-                    <select id="prefCurrency" disabled>
-                        <option>Philippine Peso (₱)</option>
-                    </select>
-                    <p class="set-hint">Philippine Peso is the default. Other currencies may come in a future version; no conversion is done.</p>
-
-                    <label for="prefFormat">Number and decimal format</label>
-                    <select id="prefFormat">
-                        <option value="en-PH">1,234.56</option>
-                        <option value="de-DE">1.234,56</option>
-                        <option value="fr-FR">1 234,56</option>
-                    </select>
-                    <p class="set-hint" id="prefFormatExample"></p>
+<div class="set-card wide">
+<div class="card-head"><h3 class="set-heading">Regional preferences</h3><span class="saved-note" role="status"></span></div>
+<div class="currency-row"><span class="currency-sign" aria-hidden="true">₱</span><span><strong>Currency</strong><br><span>Philippine Peso (PHP)</span></span><span class="currency-badge">Default</span></div>
+<p class="set-hint">All amounts are shown in pesos. No currency conversion is done.</p>
+<div class="field-grid">
+<div class="field"><label for="prefFormat">Number and decimal format</label><select id="prefFormat"><option value="en-PH">1,234.56</option><option value="de-DE">1.234,56</option><option value="fr-FR">1 234,56</option></select></div>
+<div class="field"><label for="prefLang">Language</label><select id="prefLang"><option value="en">English</option><option value="fil">Filipino</option></select></div>
 </div>
-<div class="set-card">
-<h3>Appearance and language</h3>
+<div class="format-preview"><span>Preview</span><output id="prefFormatExample" for="prefFormat"></output></div>
+<p class="set-hint">Filipino currently covers menus and headings only.</p>
+</div>
+<div class="set-card wide">
+<div class="card-head"><h3 class="set-heading">Appearance</h3><span class="saved-note" role="status"></span></div>
 <label id="prefThemeLabel">Theme</label>
-                    <div class="seg" id="prefTheme" role="group" aria-labelledby="prefThemeLabel"></div>
-
-                    <label for="prefAccent">Accent color</label>
-<select id="prefAccent"><option value="orange">Orange (default)</option><option value="blue">Blue</option><option value="green">Green</option><option value="purple">Purple</option></select>
-<label for="prefLang">Language</label>
-                    <select id="prefLang">
-                        <option value="en">English</option>
-                        <option value="fil">Filipino</option>
-                    </select>
-                    <p class="set-hint">Your choice is saved. Filipino currently covers menus and headings only.</p>
+<div class="theme-grid" id="prefTheme" role="group" aria-labelledby="prefThemeLabel"><button type="button" class="theme-card" data-value="light" aria-pressed="false"><span class="theme-art theme-art-light" aria-hidden="true"><i></i><i></i></span><span>Light</span></button><button type="button" class="theme-card" data-value="dark" aria-pressed="false"><span class="theme-art theme-art-dark" aria-hidden="true"><i></i><i></i></span><span>Dark</span></button><button type="button" class="theme-card" data-value="system" aria-pressed="false"><span class="theme-art theme-art-system" aria-hidden="true"><i></i><i></i></span><span>System</span></button></div>
+<label id="prefAccentLabel">Accent color</label>
+<div class="swatch-row" id="prefAccent" role="group" aria-labelledby="prefAccentLabel"><button type="button" class="swatch" data-value="orange" aria-pressed="false"><span class="swatch-dot swatch-orange" aria-hidden="true"></span><span>Orange</span></button><button type="button" class="swatch" data-value="blue" aria-pressed="false"><span class="swatch-dot swatch-blue" aria-hidden="true"></span><span>Blue</span></button><button type="button" class="swatch" data-value="green" aria-pressed="false"><span class="swatch-dot swatch-green" aria-hidden="true"></span><span>Green</span></button><button type="button" class="swatch" data-value="purple" aria-pressed="false"><span class="swatch-dot swatch-purple" aria-hidden="true"></span><span>Purple</span></button></div>
 </div>
 </section>
 
                 <section class="set-section" id="secCalc" data-section="calc" data-title="Calculator Settings" hidden>
-                    <div class="set-group">
-                        <h3>Interest rates and balance tiers</h3>
-                        <p class="set-hint set-hint-top">Tier 1 applies up to the max balance. Tier 2 applies to the part above it.</p>
-                        <label for="cpTier1">Tier 1 max balance (₱)</label>
-                        <input type="text" id="cpTier1" inputmode="decimal" maxlength="16" autocomplete="off">
-                        <label for="cpRate1">Tier 1 rate (%)</label>
-                        <input type="number" id="cpRate1" step="0.01" min="0" max="100">
-                        <label for="cpRate2">Tier 2 rate (%)</label>
-                        <input type="number" id="cpRate2" step="0.01" min="0" max="100">
-                    </div>
-<div class="set-card">
-<h3>Tax, deposit and target</h3>
-<label for="cpTax">Withholding tax (%)</label>
-                    <input type="number" id="cpTax" step="0.5" min="0" max="100">
-
-                    <label id="cpCompoundLabel">Compounding</label>
-                    <div class="seg" id="cpCompound" role="group" aria-labelledby="cpCompoundLabel"></div>
-
-                    <label for="cpDeposit">Monthly deposit (₱)</label>
-                    <input type="text" id="cpDeposit" inputmode="decimal" maxlength="13" autocomplete="off">
-
-                    <label for="cpGoal">Savings target (₱)</label>
-                    <input type="text" id="cpGoal" inputmode="decimal" maxlength="16" autocomplete="off">
-                    <p class="set-hint">Changes here update the calculator right away.</p>
+<div class="set-card wide">
+<div class="card-head"><h3 class="set-heading">Interest configuration</h3></div>
+<p class="set-hint">Tier 1 applies up to the maximum balance. Tier 2 applies to the part above it.</p>
+<div class="field-grid">
+<div class="field"><label for="cpTier1">Tier 1 max balance (₱)</label><input id="cpTier1" type="text" inputmode="decimal" maxlength="16" autocomplete="off"></div>
+<div class="field"><label for="cpRate1">Tier 1 rate (%)</label><input id="cpRate1" type="number" step="0.01" min="0" max="100"></div>
+<div class="field"><label for="cpRate2">Tier 2 rate (%)</label><input id="cpRate2" type="number" step="0.01" min="0" max="100"></div>
+<div class="field"><label for="cpTax">Withholding tax (%)</label><input id="cpTax" type="number" step="0.5" min="0" max="100"></div>
+</div>
 </div>
 <div class="set-card wide">
-<h3 class="set-heading">Starting values for first open</h3>
-                    <label id="prefCompoundLabel">Default compounding period</label>
-                    <div class="seg" id="prefCompound" role="group" aria-labelledby="prefCompoundLabel"></div>
-
-                    <label for="prefGoal">Default savings goal (₱)</label>
-                    <input type="text" id="prefGoal" inputmode="decimal" maxlength="16" autocomplete="off">
-                    <p class="set-hint">Both defaults apply the first time you open MariGrow. To change today&rsquo;s numbers, use Calculator Preference.</p>
+<div class="card-head"><h3 class="set-heading">Calculation preferences</h3></div>
+<label id="cpCompoundLabel">Compounding frequency</label>
+<div class="seg" id="cpCompound" role="group" aria-labelledby="cpCompoundLabel"></div>
+<div class="field-grid">
+<div class="field"><label for="cpDeposit">Monthly deposit (₱)</label><input id="cpDeposit" type="text" inputmode="decimal" maxlength="13" autocomplete="off"></div>
+<div class="field"><label for="cpGoal">Savings target (₱)</label><input id="cpGoal" type="text" inputmode="decimal" maxlength="16" autocomplete="off"></div>
+</div>
+<p class="set-hint">Changes here update the calculator right away.</p>
+</div>
+<div class="set-card wide">
+<div class="card-head"><h3 class="set-heading">Default calculator values</h3><span class="saved-note" role="status"></span></div>
+<div class="field-grid">
+<div class="field"><label id="prefCompoundLabel">Default compounding period</label><div class="seg" id="prefCompound" role="group" aria-labelledby="prefCompoundLabel"></div></div>
+<div class="field"><label for="prefGoal">Default savings goal (₱)</label><input id="prefGoal" type="text" inputmode="decimal" maxlength="16" autocomplete="off"></div>
+</div>
+<p class="set-hint">These apply the first time you open MariGrow. To change today’s numbers, use Calculation preferences above.</p>
 </div>
 <button type="button" class="reset-preset-btn" id="restoreCalcBtn"><img src="assets/icons/Reset_icon.png" alt="" class="btn-icon-img btn-icon-inline"> <span id="restoreCalcLabel">Restore original calculator values</span></button>
 </section>
