@@ -1,9 +1,10 @@
 # MariGrow Version History
 
-Newest first. Current version: **v1_15** (app 1.1.5).
+Newest first. Current version: **v1_16** (app 1.1.6).
 
 | Version | Highlights |
 |---|---|
+| v1_16 | Personalization, data and privacy layout |
 | v1_15 | Clearer General and Calculator settings |
 | v1_14 | Desktop Settings sidebar and card layout |
 | v1_13 | Version history rebuilt and polished |
@@ -20,6 +21,11 @@ Newest first. Current version: **v1_15** (app 1.1.5).
 | v1_02 | Desktop dashboard |
 | v1_01 | Version history added |
 | v1_00 | First release |
+
+## v1_16
+
+- **Modified:** My Default card with saved state, described preset cards, Export & Backup grouping, Privacy & Security reorder
+- **Fixed:** storage update listener pointed at a panel that no longer exists
 
 ## v1_15
 

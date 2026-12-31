@@ -56,7 +56,7 @@ const LOCK_KEY = 'marigrow_lock_v1';
 // Shown in Settings > About & Help. Edit these when you ship a new version.
 const APP_INFO = {
     name: 'MariGrow',
-    version: '1.1.5',
+    version: '1.1.6',
     developer: 'Independent developer',
     contact: ''   // optional: add a public email or link and it appears in About
 };
@@ -271,6 +271,9 @@ function updateDefaultPresetUI() {
     const has = hasUserDefault();
     const btn = document.getElementById('defaultPresetBtn');
     if (btn) btn.classList.toggle('preset-btn-default-set', has);
+
+    const state = document.getElementById('defaultState');
+    if (state) { state.textContent = has ? '✓ Saved on this device' : 'Not saved yet'; state.classList.toggle('on', has); }
 
     const hintEl = document.getElementById('saveDefaultHint');
     if (hintEl) {

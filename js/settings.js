@@ -410,7 +410,7 @@
 
     document.addEventListener('marigrow:storage', () => {
         if (!overlay.classList.contains('open')) return;
-        if (!$('secPresets').hidden || !$('secPrivacy').hidden) renderStorageStatus();
+        if (!$('secData').hidden || !$('secPrivacy').hidden) renderStorageStatus();
         updateDefaultPresetUI();
     });
 
@@ -764,3 +764,17 @@
         calculate();
     });
 })();
+
+// Mirror restore/backup feedback and show the privacy lock state.
+document.addEventListener('DOMContentLoaded', () => {
+    const $ = id => document.getElementById(id);
+    new MutationObserver(() => { $('dataBackupMsg').textContent = $('backupMsg').textContent; })
+        .observe($('backupMsg'), { childList: true, characterData: true, subtree: true });
+    const draw = () => {
+        const on = !$('lockNowBtn').hidden;
+        $('lockState').textContent = on ? 'On' : 'Off';
+        $('lockState').classList.toggle('on', on);
+    };
+    new MutationObserver(draw).observe($('lockNowBtn'), { attributes: true, attributeFilter: ['hidden'] });
+    draw();
+});

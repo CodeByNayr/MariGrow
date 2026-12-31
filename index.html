@@ -359,8 +359,10 @@
                             <button type="button" class="switch" id="autoSaveSwitch" role="switch" aria-checked="true" aria-labelledby="autoSaveLabel" aria-describedby="autoSaveDesc"></button>
                         </div>
                     </div>
-<div class="set-card">
+<div class="set-card wide my-default">
 <h3 class="set-heading">My Default</h3>
+<p class="state-pill" id="defaultState" role="status">Not saved yet</p>
+<p class="set-hint">Your own numbers. Saving keeps them on this device and loads them every time MariGrow opens.</p>
                     <button type="button" class="preset-btn preset-btn-default" data-preset="default" id="defaultPresetBtn"><img src="assets/icons/My_Default_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Load My Default</button>
                     <button type="button" class="save-default-btn" id="saveDefaultBtn"><img src="assets/icons/Save_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Save current values as My Default</button>
                     <button type="button" class="save-default-btn" id="editDefaultBtn" aria-expanded="false" aria-controls="defaultEditor">Edit My Default&hellip;</button>
@@ -375,29 +377,37 @@
                         </div>
                     </form>
 </div>
-<div class="set-card">
+<div class="set-card wide">
 <h3 class="set-heading">Quick Presets <span class="presets-hint">(example scenarios, not official products)</span></h3>
-                    <div class="presets-grid">
-                        <button type="button" class="preset-btn" data-preset="beginner"><img src="assets/icons/Beginner_Saver_Icon.png" alt="" class="btn-icon-img btn-icon-inline"> Beginner Saver</button>
-                        <button type="button" class="preset-btn" data-preset="emergency"><img src="assets/icons/Emergency_Fund_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Emergency Fund</button>
-                        <button type="button" class="preset-btn" data-preset="shortterm"><img src="assets/icons/Short-Term_Goal_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Short-Term Goal</button>
-                        <button type="button" class="preset-btn" data-preset="longterm"><img src="assets/icons/Long-Term_Savings_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Long-Term Savings</button>
+                    <p class="set-hint">Applying a preset only fills the calculator. It does not save over My Default. Each one also sets rates to 3.25% and 3.75% and tax to 20%.</p>
+<div class="presets-grid">
+                        <button type="button" class="preset-btn" data-preset="beginner"><img src="assets/icons/Beginner_Saver_Icon.png" alt="" class="btn-icon-img btn-icon-inline"><strong>Beginner Saver</strong><span>₱1,000 start, ₱500 a month, ₱10,000 goal, monthly compounding</span></button>
+                        <button type="button" class="preset-btn" data-preset="emergency"><img src="assets/icons/Emergency_Fund_icon.png" alt="" class="btn-icon-img btn-icon-inline"><strong>Emergency Fund</strong><span>₱5,000 start, ₱1,500 a month, ₱30,000 goal, daily compounding</span></button>
+                        <button type="button" class="preset-btn" data-preset="shortterm"><img src="assets/icons/Short-Term_Goal_icon.png" alt="" class="btn-icon-img btn-icon-inline"><strong>Short-Term Goal</strong><span>₱2,000 start, ₱3,000 a month, ₱60,000 goal, monthly compounding</span></button>
+                        <button type="button" class="preset-btn" data-preset="longterm"><img src="assets/icons/Long-Term_Savings_icon.png" alt="" class="btn-icon-img btn-icon-inline"><strong>Long-Term Savings</strong><span>₱20,000 start, ₱5,000 a month, ₱1,000,000 goal, daily compounding</span></button>
                     </div>
 </div>
 </section>
 <section class="set-section" id="secData" data-section="data" data-title="Data Management" hidden>
                     <div class="set-card">
-<h3 class="set-heading">Export</h3>
+<h3 class="set-heading">Export &amp; Backup</h3>
                     <button type="button" class="action-row-btn" id="exportPdfSettingsBtn"><img src="assets/icons/Export_PDF_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Export calculations to PDF</button>
                     <p class="set-hint">Opens your browser&rsquo;s print dialog. Choose &ldquo;Save as PDF&rdquo; as the destination.</p>
+<div class="bk-row">
+<button type="button" id="backupBtn">Download backup</button>
+<button type="button" id="settingsExportBtn">Export settings only</button>
+</div>
+<p class="set-hint">Backup files are not encrypted and contain your amounts. Keep them somewhere private.</p>
+<p class="set-hint" id="dataBackupMsg" role="status"></p>
 </div>
 <div class="set-card">
-<h3 class="set-heading">Storage status</h3>
+<h3 class="set-heading">Storage information</h3>
                     <div class="status-card" id="storageStatus" aria-live="polite"></div>
                     <button type="button" class="reset-preset-btn" id="recheckStorageBtn">Check storage again</button>
 </div>
 <div class="set-card wide danger">
-<h3 class="set-heading">Reset &amp; clear</h3>
+<h3 class="set-heading">Reset &amp; Restore</h3>
+<p class="set-hint">These reset values or preferences. To permanently delete everything, use Privacy &amp; Security.</p>
                     <button type="button" class="reset-preset-btn" id="clearInputsBtn"><img src="assets/icons/Reset_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Clear saved calculator inputs</button>
                     <p class="set-hint">Deletes the automatically saved inputs from this browser. What is on screen now stays until you reset it, and is saved again the next time you calculate (if auto-save is on). Your My Default is kept.</p>
                     <button type="button" class="reset-preset-btn" id="resetSettingsBtn"><img src="assets/icons/Reset_icon.png" alt="" class="btn-icon-img btn-icon-inline"> Reset all settings to factory defaults</button>
@@ -407,9 +417,8 @@
 </section>
 
                 <section class="set-section" id="secPrivacy" data-section="privacy" data-title="Privacy &amp; Security" hidden>
-
-                    <div class="set-card wide">
-<h3 class="set-heading set-heading-first">What MariGrow stores on this device</h3>
+<div class="set-card wide">
+<h3 class="set-heading set-heading-first">Local Data &amp; Storage</h3>
                     <p class="set-body">MariGrow saves your information in your browser&rsquo;s <strong>Local Storage</strong>. It stays on this device and this browser only. It is never uploaded, and there are no accounts, cookies or analytics.</p>
                     <ul class="stored-list" id="storedList"></ul>
                     <div class="note-card">
@@ -417,29 +426,29 @@
                     </div>
 </div>
 <div class="set-card danger">
-<h3 class="set-heading">Clear locally stored app data</h3>
+<h3 class="set-heading">Delete local data permanently</h3>
+<p class="set-hint"><strong>This cannot be undone.</strong> Download a backup first.</p>
                     <button type="button" class="danger-btn" id="clearAllBtn">Clear all locally stored data</button>
                     <p class="set-hint">Removes the saved inputs, My Default and your settings from this browser, and returns the calculator to its factory values.</p>
 </div>
 <div class="set-card">
-<h3 class="set-heading">Backup and restore</h3>
-                    <p class="set-hint">Backup files are not encrypted and contain your amounts. Keep them somewhere private.</p>
+<h3 class="set-heading">Backup &amp; Restore</h3>
+<p class="set-hint">Restoring replaces saved data with the file’s contents. To download a backup, open Data Management.</p>
                     <div class="bk-row">
-                        <button type="button" id="backupBtn">Download backup</button>
-                        <button type="button" id="settingsExportBtn">Export settings only</button>
                         <button type="button" id="restoreBtn">Restore from file</button>
                     </div>
                     <input type="file" id="restoreFile" accept=".json,application/json" hidden>
                     <p class="set-hint" id="backupMsg" role="status"></p>
 </div>
 <div class="set-card">
-<h3 class="set-heading">Using a shared device?</h3>
+<h3 class="set-heading">Shared Device Protection</h3>
                     <p class="set-body">Others who use this browser can see your saved numbers. MariGrow never needs your banking password, PIN or OTP, so never type them here.</p>
                     <div class="bk-row"><button type="button" id="sharedDeviceBtn">Turn off auto-save and delete inputs</button></div>
 </div>
 <div class="set-card">
-<h3 class="set-heading">Privacy lock</h3>
-                    <p class="set-hint">Hides the app from casual viewers. It does not encrypt your data, and it locks only when the page is opened or reloaded. Do not reuse a banking PIN or password.</p>
+<h3 class="set-heading">Privacy Lock</h3>
+<p class="state-pill" id="lockState" role="status">Off</p>
+                    <p class="set-hint">Hides the app from casual viewers. <strong>It does not encrypt your data</strong>, and it locks only when the page is opened or reloaded. Do not reuse a banking PIN or password.</p>
                     <input type="password" class="bk-input" id="lockPass" aria-label="MariGrow passcode" placeholder="MariGrow passcode" autocomplete="off">
                     <div class="bk-row">
                         <button type="button" id="lockToggleBtn">Turn on privacy lock</button>
@@ -448,7 +457,7 @@
                     <p class="set-hint" id="lockMsg" role="status"></p>
 </div>
 <div class="set-card wide">
-<h3 class="set-heading">Safeguards</h3>
+<h3 class="set-heading">Security Safeguards</h3>
                     <div class="set-group set-group-flat">
                         <div class="toggle-row">
                             <span class="toggle-text">
@@ -460,13 +469,14 @@
                     </div>
 </div>
 <section class="help-block">
-                        <h3 class="set-heading">Privacy notice and disclaimer</h3>
-                        <div class="help-body">
+                        <details class="notice"><summary>Privacy Notice and disclaimer</summary>
+<div class="help-body">
                             <p>MariGrow runs entirely in your browser. The numbers you enter are used only to calculate the results on your screen and, if you allow it, to be remembered on this device.</p>
                             <p>The developer does not receive, collect, sell or share your inputs. One item is fetched from a third party when the page loads: the Poppins font (Google Fonts). That service can see your IP address and browser details, as with any website you visit.</p>
                             <p>Anyone who can use this browser profile can see the saved numbers. On a shared or public device, turn off auto-save or clear the stored data when you are done.</p>
                         </div>
-                    </section>
+                    </details>
+</section>
 
                     <section class="help-block">
                         <h3 class="set-heading">Security information</h3>
